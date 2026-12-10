@@ -159,15 +159,7 @@
         const y = type === 'I' ? -1 : 0;
         TT.cur = { type: type, m: m, x: x, y: y };
         TT.pieces++;
-        if (ttCollide(m, x, y)) {
-            if (window.moderatorMode) {
-                TT.grid = ttEmptyGrid();
-                try { ttShowToast('MODERATÖR: Tahta temizlendi'); } catch (e) { }
-                try { TT_SFX.levelUp(); } catch (e) { }
-                return ttSpawn();
-            }
-            ttGameOver(); return false;
-        }
+        if (ttCollide(m, x, y)) { ttGameOver(); return false; }
         ttDrawNext();
         return true;
     }
@@ -428,7 +420,6 @@
         ttReset();
     };
     function ttReset() {
-        resetCanPrice(); hideReviveModal();
         TT.grid = ttEmptyGrid();
         TT.queue = []; TT.bag = [];
         TT.score = 0; TT.lines = 0; TT.level = 1;
@@ -468,13 +459,6 @@
     }
     function ttGameOver() {
         if (TT.over) return;
-        if (offerRevive('Tetris', 'Bloklar tepeye dayandı!', function () {
-            TT.grid = ttEmptyGrid();
-            TT.over = false; TT.started = true;
-            try { ttShowToast('💔 CAN KULLANILDI — Tahta temizlendi'); } catch (e) { }
-            ttUpdateUI();
-            ttSpawn();
-        }, function () { ttGameOver(); })) return;
         TT.over = true;
         TT.started = false;
         clearInterval(TT.cdTimer);
