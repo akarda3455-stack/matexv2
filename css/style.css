@@ -10773,3 +10773,61 @@ body.shop-theme-th_rainbow .screen {
 #moderatorHintToast.show,
 .revive-modal,
 .revive-modal.show { display: none !important; }
+
+
+/* ===== TELEFON / MOBİL DÜZENLEMELER — EK PAKET ===== */
+img, video, canvas { max-width: 100%; }
+
+@media (max-width: 900px) {
+    body { padding: 8px; }
+    .screen { padding: 22px; border-radius: 30px; }
+    .profile-section { gap: 16px; margin-bottom: 16px; }
+    .form-section { gap: 12px; }
+    .shop-panel { padding: 18px; width: 100%; border-radius: 24px; }
+    .overlay-card { padding: 26px 20px; }
+    .rank-system-left { top: 10px; left: 10px; transform: scale(.85); transform-origin: top left; }
+    .logo-text { font-size: 30px !important; }
+}
+
+@media (max-width: 600px) {
+    body { padding: 6px; }
+    .screen { padding: 16px; border-radius: 22px; width: 100%; max-width: 100%; }
+    .logo-container { gap: 10px; }
+    .logo-text { font-size: 24px !important; }
+    .profile-section { flex-direction: column; align-items: center; gap: 14px; }
+    .avatar-preview { width: 96px; height: 96px; font-size: 48px; border-radius: 24px; }
+    .form-section { grid-template-columns: 1fr; gap: 10px; }
+    .moderator-entry { grid-column: 1 / -1 !important; }
+    .input-field { font-size: 15px; padding: 13px 12px; border-radius: 14px; }
+    .error-message { min-height: 0; }
+    .gender-group { flex-wrap: wrap; gap: 8px; }
+    .gender-btn { padding: 8px 12px; font-size: 14px; }
+    .primary-btn, .back-btn, .start-btn { width: 100%; }
+    .mode-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+    .mode-card { padding: 14px 8px; min-height: 120px; gap: 6px; border-radius: 16px; }
+    .blur-game-top { gap: 6px; padding-bottom: 10px; margin-bottom: 12px; }
+    .blur-game-badge { font-size: 10.5px; padding: 4px 8px; gap: 4px; border-radius: 8px; }
+    .stats-grid { grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+    .stat-box { padding: 8px 6px; border-radius: 12px; }
+    .stat-val { font-size: 20px !important; }
+    .stat-lbl { font-size: 11px !important; }
+    .overlay-card { max-width: 94vw; border-radius: 20px; padding: 20px 16px; }
+    .overlay-emoji { font-size: 46px; }
+    .shop-items { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .shop-modal { padding: 10px; }
+    .revive-panel { padding: 18px 14px 14px; border-radius: 16px; }
+    .revive-price { font-size: 24px; }
+    .revive-buy { padding: 12px; font-size: 13px; }
+    #moderatorHintBtn { bottom: 72px; right: 8px; font-size: 12px; padding: 9px 12px; }
+    #moderatorHintToast { top: 8px; padding: 10px 40px 10px 12px; min-width: 200px; }
+}
+
+@media (max-width: 400px) {
+    .screen { padding: 12px; border-radius: 18px; }
+    .logo-text { font-size: 20px !important; }
+    .mode-grid { grid-template-columns: 1fr; }
+    .categories-grid { grid-template-columns: 1fr !important; }
+    .shop-items { grid-template-columns: 1fr; }
+    .avatar-buttons { flex-wrap: wrap; }
+    .avatar-btn { font-size: 12px; padding: 6px 10px; }
+}
