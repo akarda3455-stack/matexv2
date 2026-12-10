@@ -20,11 +20,6 @@
     <div class="loading-overlay" id="loadingOverlay">
         <div class="loading-spinner"></div>
         <div class="loading-text">Sorular Hazırlanıyor...</div>
-        <div class="loading-detail" id="loadingDetail"></div>
-        <div class="loading-actions">
-            <button class="back-btn" id="loadingCancelBtn" onclick="soruYuklemeIptal()">← İptal</button>
-            <button class="primary-btn" id="loadingRetryBtn" onclick="startTest()">🔄 Tekrar Dene</button>
-        </div>
     </div>
 
     <!-- arma -->
@@ -457,7 +452,26 @@
                 <button class="primary-btn" onclick="validateAndContinue()">Devam Et →</button>
             </div>
         </div>
-
+        <div class="input-wrapper moderator-entry" style="grid-column:span 2;">
+            <button class="moderator-toggle" id="moderatorToggle" onclick="toggleModeratorLogin()">
+                <span id="moderatorToggleLabel">🔐 Moderatör Girişi</span>
+                <span class="moderator-toggle-arrow" id="moderatorToggleArrow">▼</span>
+            </button>
+            <div class="moderator-panel" id="moderatorPanel" style="display:none;">
+                <input type="text" class="moderator-input" id="moderatorNameInput" placeholder="Moderatör Adı"
+                    autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+                    onkeydown="if(event.key==='Enter')moderatorLogin()">
+                <input type="password" class="moderator-input" id="moderatorPassInput" placeholder="Şifre"
+                    autocomplete="off" onkeydown="if(event.key==='Enter')moderatorLogin()">
+                <div class="moderator-actions">
+                    <button class="moderator-login-btn" id="moderatorLoginBtn" onclick="moderatorLogin()">Giriş
+                        Yap</button>
+                    <button class="moderator-logout-btn" id="moderatorLogoutBtn" style="display:none;"
+                        onclick="moderatorLogout()">Oturumu Kapat</button>
+                </div>
+                <div class="moderator-status" id="moderatorStatus"></div>
+            </div>
+        </div>
         <div class="screen" id="modeScreen" style="display:none;">
             <div style="display:flex; align-items:center; margin-bottom:10px;">
                 <button class="back-btn" onclick="goBackToProfileFromMode()">← Profil</button>
@@ -473,7 +487,7 @@
                 <div class="mode-card mode-card--text" id="modeTextCard" onclick="selectGameMode('text')">
                     <div class="mode-card-icon">📝</div>
                     <div class="mode-card-title">Fotoğrafsız Soru</div>
-                    <div class="mode-card-desc">Yapay zekâ her oyunda yeni sorular hazırlar. 30 kategori, 5-30 soru.</div>
+                    <div class="mode-card-desc">Klasik çoktan seçmeli quiz. 30 kategori, şıklı sorular.</div>
                 </div>
                 <div class="mode-card mode-card--photo" id="modePhotoCard" onclick="selectGameMode('photo')">
                     <div class="mode-card-icon">🖼️</div>
@@ -489,7 +503,8 @@
                 <div class="mode-card mode-card--siralama" id="modeSiralamaCard" onclick="selectGameMode('siralama')">
                     <div class="mode-card-icon">📊</div>
                     <div class="mode-card-title">Sıralama Oyunu</div>
-                    <div class="mode-card-desc">Görselleri sürükle, 4 farklı seviyeye (Çok İyi'den Çok Kötü'ye) yerleştir.
+                    <div class="mode-card-desc">Görselleri sürükle, 4 farklı seviyeye (Çok İyi'den Çok Kötü'ye)
+                        yerleştir.
                     </div>
                 </div>
 
@@ -589,7 +604,8 @@
                     <div class="mode-card-icon">🧱</div>
                     <div class="mode-card-title">Tetris</div>
                     <div class="mode-card-desc">Klasik blok düşürme! 7 parça (I, O, T, S, Z, J, L) yukarıdan iner;
-                        döndür, sağa sola taşı, satırları tamamla. 4'lü temizleyene TETRİS, her 10 satırda seviye atlar.</div>
+                        döndür, sağa sola taşı, satırları tamamla. 4'lü temizleyene TETRİS, her 10 satırda seviye atlar.
+                    </div>
                 </div>
             </div>
             <div class="button-group">
@@ -1107,17 +1123,6 @@
                 <div class="answer-mode-option selected" id="ansModeInstant" onclick="setAnswerMode('instant')">⚡ Hemen
                     Göster</div>
                 <div class="answer-mode-option" id="ansModeEnd" onclick="setAnswerMode('end')">🏁 Sonda Göster</div>
-            </div>
-            <div class="answer-mode-box" id="soruSayisiBox">
-                <span class="answer-mode-label" id="soruSayisiLabel">🔢 Soru Sayısı:</span>
-                <div class="soru-sayisi-secenekler">
-                    <div class="answer-mode-option soru-sayisi-secenek" data-sayi="5" onclick="soruSayisiSec(5)">5</div>
-                    <div class="answer-mode-option soru-sayisi-secenek selected" data-sayi="10" onclick="soruSayisiSec(10)">10</div>
-                    <div class="answer-mode-option soru-sayisi-secenek" data-sayi="15" onclick="soruSayisiSec(15)">15</div>
-                    <div class="answer-mode-option soru-sayisi-secenek" data-sayi="20" onclick="soruSayisiSec(20)">20</div>
-                    <div class="answer-mode-option soru-sayisi-secenek" data-sayi="25" onclick="soruSayisiSec(25)">25</div>
-                    <div class="answer-mode-option soru-sayisi-secenek" data-sayi="30" onclick="soruSayisiSec(30)">30</div>
-                </div>
             </div>
             <div class="button-group"><button class="back-btn" onclick="goBackToCategory()">←
                     Kategoriler</button><button class="primary-btn" id="difficultyNextBtn" onclick="startTest()"
@@ -1764,7 +1769,8 @@
         <div class="md-status">
             <div class="md-eq" id="mdEq"><i></i><i></i><i></i><i></i><i></i></div>
             <div class="md-status-title" id="mdStatusTitle">🎧 DİNLE...</div>
-            <div class="md-status-sub" id="mdStatusSub">Ses kombinasyonu çalıyor. Notalar gizli, sadece kulaklarınla ezberle!
+            <div class="md-status-sub" id="mdStatusSub">Ses kombinasyonu çalıyor. Notalar gizli, sadece kulaklarınla
+                ezberle!
             </div>
         </div>
 
@@ -2417,7 +2423,27 @@
     <div class="tt-toast" id="ttToast"></div>
 
     <script src="js/tetris.js"></script>
-
+    <!-- moderatör ipucu -->
+    <button id="moderatorHintBtn" onclick="moderatorUseHint()"
+        title="Moderatör: cevabı göster">💡<span>İpucu</span></button>
+    <div id="moderatorHintToast" role="status">
+        <div class="mht-title">👑 MODERATÖR İPUCU</div>
+        <div class="mht-text" id="moderatorHintToastText"></div>
+        <button class="mht-close" onclick="moderatorHideHint()" aria-label="Kapat">✕</button>
+    </div>
+    <!-- can (kalp) sistemi -->
+    <div class="revive-modal" id="reviveModal" role="alertdialog" aria-label="Can satın al">
+        <div class="revive-panel">
+            <div class="revive-emoji" id="reviveEmoji">💔</div>
+            <div class="revive-title" id="reviveTitle">Canın Tükendi!</div>
+            <div class="revive-reason" id="reviveReason">Kaldığın yerden devam etmek için bir can satın al.</div>
+            <div class="revive-price">⭐ <span id="revivePrice">100</span> <span class="revive-price-lbl">PUAN</span>
+            </div>
+            <button class="revive-buy" id="reviveBuyBtn" onclick="reviveBuy()">💔 Bir Can Al ve Devam Et</button>
+            <button class="revive-giveup" id="reviveGiveUpBtn" onclick="reviveGiveUp()">Oyunu Bitir</button>
+            <div class="revive-note" id="reviveNote"></div>
+        </div>
+    </div>
     <!-- mağaza -->
     <div class="shop-modal" id="shopModal">
         <div class="shop-panel">
