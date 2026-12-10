@@ -2900,7 +2900,7 @@ function yuklemeEkrani(durum, hata) {
         }
     }
     ekran.querySelector('.loading-text').textContent = yazi;
-    id('loadingDetail').textContent = detay;
+     const _ld = id('loadingDetail'); if (_ld) _ld.textContent = detay;
 }
 
 window.soruYuklemeIptal = function () {
