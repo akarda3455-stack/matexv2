@@ -17,9 +17,11 @@
 </head>
 
 <body oncontextmenu="return false;" ondragstart="return false;">
-    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-overlay" id="loadingOverlay">
         <div class="loading-spinner"></div>
         <div class="loading-text">Sorular Hazırlanıyor...</div>
+        <div id="loadingDetail" style="color:#9fb8ff;font-size:13px;max-width:420px;text-align:center;line-height:1.45;"></div>
+        <button onclick="soruYuklemeIptal()" style="background:rgba(255,255,255,.08);color:#e5e7eb;border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 26px;font-size:14px;font-weight:700;cursor:pointer;">↩ İptal</button>
     </div>
 
     <!-- arma -->
