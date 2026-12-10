@@ -452,26 +452,7 @@
                 <button class="primary-btn" onclick="validateAndContinue()">Devam Et →</button>
             </div>
         </div>
-        <div class="input-wrapper moderator-entry" style="grid-column:span 2;">
-            <button class="moderator-toggle" id="moderatorToggle" onclick="toggleModeratorLogin()">
-                <span id="moderatorToggleLabel">🔐 Moderatör Girişi</span>
-                <span class="moderator-toggle-arrow" id="moderatorToggleArrow">▼</span>
-            </button>
-            <div class="moderator-panel" id="moderatorPanel" style="display:none;">
-                <input type="text" class="moderator-input" id="moderatorNameInput" placeholder="Moderatör Adı"
-                    autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
-                    onkeydown="if(event.key==='Enter')moderatorLogin()">
-                <input type="password" class="moderator-input" id="moderatorPassInput" placeholder="Şifre"
-                    autocomplete="off" onkeydown="if(event.key==='Enter')moderatorLogin()">
-                <div class="moderator-actions">
-                    <button class="moderator-login-btn" id="moderatorLoginBtn" onclick="moderatorLogin()">Giriş
-                        Yap</button>
-                    <button class="moderator-logout-btn" id="moderatorLogoutBtn" style="display:none;"
-                        onclick="moderatorLogout()">Oturumu Kapat</button>
-                </div>
-                <div class="moderator-status" id="moderatorStatus"></div>
-            </div>
-        </div>
+
         <div class="screen" id="modeScreen" style="display:none;">
             <div style="display:flex; align-items:center; margin-bottom:10px;">
                 <button class="back-btn" onclick="goBackToProfileFromMode()">← Profil</button>
@@ -2423,27 +2404,7 @@
     <div class="tt-toast" id="ttToast"></div>
 
     <script src="js/tetris.js"></script>
-    <!-- moderatör ipucu -->
-    <button id="moderatorHintBtn" onclick="moderatorUseHint()"
-        title="Moderatör: cevabı göster">💡<span>İpucu</span></button>
-    <div id="moderatorHintToast" role="status">
-        <div class="mht-title">👑 MODERATÖR İPUCU</div>
-        <div class="mht-text" id="moderatorHintToastText"></div>
-        <button class="mht-close" onclick="moderatorHideHint()" aria-label="Kapat">✕</button>
-    </div>
-    <!-- can (kalp) sistemi -->
-    <div class="revive-modal" id="reviveModal" role="alertdialog" aria-label="Can satın al">
-        <div class="revive-panel">
-            <div class="revive-emoji" id="reviveEmoji">💔</div>
-            <div class="revive-title" id="reviveTitle">Canın Tükendi!</div>
-            <div class="revive-reason" id="reviveReason">Kaldığın yerden devam etmek için bir can satın al.</div>
-            <div class="revive-price">⭐ <span id="revivePrice">100</span> <span class="revive-price-lbl">PUAN</span>
-            </div>
-            <button class="revive-buy" id="reviveBuyBtn" onclick="reviveBuy()">💔 Bir Can Al ve Devam Et</button>
-            <button class="revive-giveup" id="reviveGiveUpBtn" onclick="reviveGiveUp()">Oyunu Bitir</button>
-            <div class="revive-note" id="reviveNote"></div>
-        </div>
-    </div>
+
     <!-- mağaza -->
     <div class="shop-modal" id="shopModal">
         <div class="shop-panel">
