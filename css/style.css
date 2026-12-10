@@ -72,6 +72,11 @@ body {
 @media (max-width: 600px) {
     .categories-grid {
         grid-template-columns: repeat(2, 1fr) !important;
+            .screen { padding-bottom: 76px; }
+    .sound-toggle-btn { top: 8px; left: auto; right: 8px; transform: none; padding: 6px 12px; font-size: 17px; }
+    .sound-toggle-btn:hover { transform: translateY(-2px); }
+    .social-media-container { bottom: 10px; left: 50%; right: auto; transform: translateX(-50%); padding: 4px 10px; gap: 8px; }
+    .social-btn { width: 34px; height: 34px; font-size: 16px; border-radius: 12px; }
     }
 
     .screen {
@@ -10802,7 +10807,8 @@ img, video, canvas { max-width: 100%; }
     .error-message { min-height: 0; }
     .gender-group { flex-wrap: wrap; gap: 8px; }
     .gender-btn { padding: 8px 12px; font-size: 14px; }
-    .primary-btn, .back-btn, .start-btn { width: 100%; }
+        .primary-btn, .start-btn { width: 100%; }
+    .back-btn { width: auto; }
     .mode-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
     .mode-card { padding: 14px 8px; min-height: 120px; gap: 6px; border-radius: 16px; }
     .blur-game-top { gap: 6px; padding-bottom: 10px; margin-bottom: 12px; }
