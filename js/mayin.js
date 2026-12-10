@@ -85,7 +85,6 @@
     function myComboTier() { return 1 + Math.min(3, Math.floor(MY.combo / 10)); }
 
     window.startMayinFromMode = function () {
-        resetCanPrice(); hideReviveModal();
         try { isInTest = true; stopBgMusic(); } catch (e) { }
         hideAllMainScreens();
         myEl('mayinGameScreen').style.display = 'block';
@@ -171,7 +170,7 @@
     }
 
     function myPlaceMines(safeIdx) {
-        const banned = {};
+        const banned = { };
         banned[safeIdx] = true;
         myNeighbors(safeIdx).forEach(function (n) { banned[n] = true; });
 
@@ -275,11 +274,6 @@
     }
 
     function myTimeUp() {
-        if (offerRevive('Mayın Tarlası', 'Süre doldu!', function () {
-            MY.levelStart = performance.now() - Math.max(0, (MY.timeMax - 45)) * 1000;
-            MY.dead = false; MY.started = true;
-            MY.raf = requestAnimationFrame(myLoop);
-        }, function () { myTimeUp(); })) return;
         MY.dead = true;
         MY.started = false;
         cancelAnimationFrame(MY.raf);
@@ -301,16 +295,6 @@
     }
 
     function myDie(i) {
-        if (offerRevive('Mayın Tarlası', 'Mayına bastın!', function () {
-            var cell = MY.cells[i];
-            if (cell && cell.state !== 'open') {
-                cell.state = 'open';
-                cell.el.classList.add('open', 'my-hintmine');
-                cell.el.textContent = '💣';
-            }
-            MY.dead = false; MY.started = true;
-            MY.raf = requestAnimationFrame(myLoop);
-        }, function () { myDie(i); })) return;
         MY.dead = true;
         MY.started = false;
         cancelAnimationFrame(MY.raf);
@@ -382,7 +366,6 @@
     };
 
     window.myRestartGame = function () {
-        resetCanPrice(); hideReviveModal();
         myEl('myGameOverOverlay').classList.remove('show');
         MY.score = 0; MY.level = 1; MY.scored = false;
         myStartLevel();
