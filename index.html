@@ -2418,5 +2418,19 @@
         </div>
     </div>
 </body>
-
+<script>
+/* ===== Moderatör & Can — EKRANDA TAMAMEN KAPALI (kod olduğu gibi kalır) ===== */
+(function () {
+    try {
+        window.moderatorMode = false;
+        try { document.body.classList.remove('moderator-mode'); } catch (e) { }
+        try { localStorage.removeItem('matex_moderator'); localStorage.removeItem('matex_moderator_name'); } catch (e) { }
+        window.offerRevive = function () { return false; };
+        window.__modHint = null;
+        if (typeof window.updateModHintBtn === 'function') { try { window.updateModHintBtn(); } catch (e) { } }
+        if (typeof updateRankDisplay === 'function') { try { updateRankDisplay(); } catch (e) { } }
+    } catch (e) { }
+})();
+</script>
+</body>
 </html>
