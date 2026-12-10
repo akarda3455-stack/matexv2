@@ -72,12 +72,43 @@ body {
 @media (max-width: 600px) {
     .categories-grid {
         grid-template-columns: repeat(2, 1fr) !important;
-            .screen { padding-bottom: 76px; }
-        .sound-toggle-btn { top: 66px; left: 10px; right: auto; transform: none; padding: 6px 12px; font-size: 17px; }
-    .sound-toggle-btn:hover { transform: translateY(-2px); }
-    .social-btn.instagram { display: none; }
-    .social-media-container { bottom: 10px; left: 50%; right: auto; transform: translateX(-50%); padding: 4px 10px; gap: 8px; }
-    .social-btn { width: 34px; height: 34px; font-size: 16px; border-radius: 12px; }
+
+        .screen {
+            padding-bottom: 76px;
+        }
+
+        .sound-toggle-btn {
+            top: 66px;
+            left: 10px;
+            right: auto;
+            transform: none;
+            padding: 6px 12px;
+            font-size: 17px;
+        }
+
+        .sound-toggle-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .social-btn.instagram {
+            display: none;
+        }
+
+        .social-media-container {
+            bottom: 10px;
+            left: 50%;
+            right: auto;
+            transform: translateX(-50%);
+            padding: 4px 10px;
+            gap: 8px;
+        }
+
+        .social-btn {
+            width: 34px;
+            height: 34px;
+            font-size: 16px;
+            border-radius: 12px;
+        }
     }
 
     .screen {
@@ -10483,24 +10514,62 @@ body.shop-theme-th_rainbow .screen {
     animation: myPop 0.18s ease;
 }
 
-.my-n1 { color: #60a5fa; }
-.my-n2 { color: #4ade80; }
-.my-n3 { color: #f87171; }
-.my-n4 { color: #c084fc; }
-.my-n5 { color: #fbbf24; }
-.my-n6 { color: #22d3ee; }
-.my-n7 { color: #f472b6; }
-.my-n8 { color: #e2e8f0; }
+.my-n1 {
+    color: #60a5fa;
+}
+
+.my-n2 {
+    color: #4ade80;
+}
+
+.my-n3 {
+    color: #f87171;
+}
+
+.my-n4 {
+    color: #c084fc;
+}
+
+.my-n5 {
+    color: #fbbf24;
+}
+
+.my-n6 {
+    color: #22d3ee;
+}
+
+.my-n7 {
+    color: #f472b6;
+}
+
+.my-n8 {
+    color: #e2e8f0;
+}
 
 @keyframes myBoom {
-    0% { transform: scale(0.6); }
-    40% { transform: scale(1.25); }
-    100% { transform: scale(1); }
+    0% {
+        transform: scale(0.6);
+    }
+
+    40% {
+        transform: scale(1.25);
+    }
+
+    100% {
+        transform: scale(1);
+    }
 }
 
 @keyframes myPop {
-    0% { transform: scale(0.85); opacity: 0.5; }
-    100% { transform: scale(1); opacity: 1; }
+    0% {
+        transform: scale(0.85);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
 }
 
 .my-countdown {
@@ -10771,6 +10840,7 @@ body.shop-theme-th_rainbow .screen {
 .mode-card--tetris:hover {
     box-shadow: 0 0 35px rgba(34, 211, 238, 0.45), 0 0 70px rgba(168, 85, 247, 0.22);
 }
+
 /* ===== Moderatör & Can — GİZLE (kod yerinde, ekranda görünmez) ===== */
 .moderator-entry,
 .moderator-panel,
@@ -10778,63 +10848,250 @@ body.shop-theme-th_rainbow .screen {
 #moderatorHintToast,
 #moderatorHintToast.show,
 .revive-modal,
-.revive-modal.show { display: none !important; }
+.revive-modal.show {
+    display: none !important;
+}
 
 
 /* ===== TELEFON / MOBİL DÜZENLEMELER — EK PAKET ===== */
-img, video, canvas { max-width: 100%; }
+img,
+video,
+canvas {
+    max-width: 100%;
+}
 
 @media (max-width: 900px) {
-    body { padding: 8px; }
-    .screen { padding: 22px; border-radius: 30px; }
-    .profile-section { gap: 16px; margin-bottom: 16px; }
-    .form-section { gap: 12px; }
-    .shop-panel { padding: 18px; width: 100%; border-radius: 24px; }
-    .overlay-card { padding: 26px 20px; }
-    .rank-system-left { top: 10px; left: 10px; transform: scale(.85); transform-origin: top left; }
-    .logo-text { font-size: 30px !important; }
+    body {
+        padding: 8px;
+    }
+
+    .screen {
+        padding: 22px;
+        border-radius: 30px;
+    }
+
+    .profile-section {
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+
+    .form-section {
+        gap: 12px;
+    }
+
+    .shop-panel {
+        padding: 18px;
+        width: 100%;
+        border-radius: 24px;
+    }
+
+    .overlay-card {
+        padding: 26px 20px;
+    }
+
+    .rank-system-left {
+        top: 10px;
+        left: 10px;
+        transform: scale(.85);
+        transform-origin: top left;
+    }
+
+    .logo-text {
+        font-size: 30px !important;
+    }
 }
 
 @media (max-width: 600px) {
-    body { padding: 6px; }
-    .screen { padding: 16px; border-radius: 22px; width: 100%; max-width: 100%; }
-    .logo-container { gap: 10px; }
-    .logo-text { font-size: 24px !important; }
-    .profile-section { flex-direction: column; align-items: center; gap: 14px; }
-    .avatar-preview { width: 96px; height: 96px; font-size: 48px; border-radius: 24px; }
-    .form-section { grid-template-columns: 1fr; gap: 10px; }
-    .moderator-entry { grid-column: 1 / -1 !important; }
-    .input-field { font-size: 15px; padding: 13px 12px; border-radius: 14px; }
-    .error-message { min-height: 0; }
-    .gender-group { flex-wrap: wrap; gap: 8px; }
-    .gender-btn { padding: 8px 12px; font-size: 14px; }
-        .primary-btn, .start-btn { width: 100%; }
-    .back-btn { width: auto; }
-    .mode-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
-    .mode-card { padding: 14px 8px; min-height: 120px; gap: 6px; border-radius: 16px; }
-    .blur-game-top { gap: 6px; padding-bottom: 10px; margin-bottom: 12px; }
-    .blur-game-badge { font-size: 10.5px; padding: 4px 8px; gap: 4px; border-radius: 8px; }
-    .stats-grid { grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
-    .stat-box { padding: 8px 6px; border-radius: 12px; }
-    .stat-val { font-size: 20px !important; }
-    .stat-lbl { font-size: 11px !important; }
-    .overlay-card { max-width: 94vw; border-radius: 20px; padding: 20px 16px; }
-    .overlay-emoji { font-size: 46px; }
-    .shop-items { grid-template-columns: 1fr 1fr; gap: 8px; }
-    .shop-modal { padding: 10px; }
-    .revive-panel { padding: 18px 14px 14px; border-radius: 16px; }
-    .revive-price { font-size: 24px; }
-    .revive-buy { padding: 12px; font-size: 13px; }
-    #moderatorHintBtn { bottom: 72px; right: 8px; font-size: 12px; padding: 9px 12px; }
-    #moderatorHintToast { top: 8px; padding: 10px 40px 10px 12px; min-width: 200px; }
+    body {
+        padding: 6px;
+    }
+
+    .screen {
+        padding: 16px;
+        border-radius: 22px;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .logo-container {
+        gap: 10px;
+    }
+
+    .logo-text {
+        font-size: 24px !important;
+    }
+
+    .profile-section {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .avatar-preview {
+        width: 96px;
+        height: 96px;
+        font-size: 48px;
+        border-radius: 24px;
+    }
+
+    .form-section {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .moderator-entry {
+        grid-column: 1 / -1 !important;
+    }
+
+    .input-field {
+        font-size: 15px;
+        padding: 13px 12px;
+        border-radius: 14px;
+    }
+
+    .error-message {
+        min-height: 0;
+    }
+
+    .gender-group {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .gender-btn {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    .primary-btn,
+    .start-btn {
+        width: 100%;
+    }
+
+    .back-btn {
+        width: auto;
+    }
+
+    .mode-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 14px 0;
+    }
+
+    .mode-card {
+        padding: 14px 8px;
+        min-height: 120px;
+        gap: 6px;
+        border-radius: 16px;
+    }
+
+    .blur-game-top {
+        gap: 6px;
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+    }
+
+    .blur-game-badge {
+        font-size: 10.5px;
+        padding: 4px 8px;
+        gap: 4px;
+        border-radius: 8px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin: 12px 0;
+    }
+
+    .stat-box {
+        padding: 8px 6px;
+        border-radius: 12px;
+    }
+
+    .stat-val {
+        font-size: 20px !important;
+    }
+
+    .stat-lbl {
+        font-size: 11px !important;
+    }
+
+    .overlay-card {
+        max-width: 94vw;
+        border-radius: 20px;
+        padding: 20px 16px;
+    }
+
+    .overlay-emoji {
+        font-size: 46px;
+    }
+
+    .shop-items {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .shop-modal {
+        padding: 10px;
+    }
+
+    .revive-panel {
+        padding: 18px 14px 14px;
+        border-radius: 16px;
+    }
+
+    .revive-price {
+        font-size: 24px;
+    }
+
+    .revive-buy {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    #moderatorHintBtn {
+        bottom: 72px;
+        right: 8px;
+        font-size: 12px;
+        padding: 9px 12px;
+    }
+
+    #moderatorHintToast {
+        top: 8px;
+        padding: 10px 40px 10px 12px;
+        min-width: 200px;
+    }
 }
 
 @media (max-width: 400px) {
-    .screen { padding: 12px; border-radius: 18px; }
-    .logo-text { font-size: 20px !important; }
-    .mode-grid { grid-template-columns: 1fr; }
-    .categories-grid { grid-template-columns: 1fr !important; }
-    .shop-items { grid-template-columns: 1fr; }
-    .avatar-buttons { flex-wrap: wrap; }
-    .avatar-btn { font-size: 12px; padding: 6px 10px; }
+    .screen {
+        padding: 12px;
+        border-radius: 18px;
+    }
+
+    .logo-text {
+        font-size: 20px !important;
+    }
+
+    .mode-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .categories-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .shop-items {
+        grid-template-columns: 1fr;
+    }
+
+    .avatar-buttons {
+        flex-wrap: wrap;
+    }
+
+    .avatar-btn {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
 }
