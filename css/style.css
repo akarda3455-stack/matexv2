@@ -10765,3 +10765,11 @@ body.shop-theme-th_rainbow .screen {
 .mode-card--tetris:hover {
     box-shadow: 0 0 35px rgba(34, 211, 238, 0.45), 0 0 70px rgba(168, 85, 247, 0.22);
 }
+/* ===== Moderatör & Can — GİZLE (kod yerinde, ekranda görünmez) ===== */
+.moderator-entry,
+.moderator-panel,
+#moderatorHintBtn,
+#moderatorHintToast,
+#moderatorHintToast.show,
+.revive-modal,
+.revive-modal.show { display: none !important; }
