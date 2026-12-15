@@ -122,6 +122,7 @@
         myTone(523.25, 0.1, 'triangle', 0.08);
         clearInterval(MY.cdTimer);
         MY.cdTimer = setInterval(function () {
+            if (MY.exitPaused) return;
             n--;
             if (n <= 0) {
                 clearInterval(MY.cdTimer);
@@ -170,7 +171,7 @@
     }
 
     function myPlaceMines(safeIdx) {
-        const banned = { };
+        const banned = {};
         banned[safeIdx] = true;
         myNeighbors(safeIdx).forEach(function (n) { banned[n] = true; });
 
@@ -430,12 +431,20 @@
     }
 
     window.myRequestExit = function () {
-        if (!MY.on) return;
+        if (!MY.on || MY.exitPaused) return;
+        MY.exitPaused = true;
+        MY.pauseAt = performance.now();
+        cancelAnimationFrame(MY.raf);
         myEl('myExitInfo').textContent =
             'Seviye ' + MY.level + ' • ' + MY.score + ' puanın kaydedilecek.';
         myEl('myExitModal').style.display = 'flex';
     };
-    window.myCancelExit = function () { myEl('myExitModal').style.display = 'none'; };
+    window.myCancelExit = function () {
+        myEl('myExitModal').style.display = 'none';
+        if (!MY.exitPaused) return;
+        if (MY.on && MY.started) { MY.levelStart += performance.now() - MY.pauseAt; myStartLoop(); }
+        MY.exitPaused = false;
+    };
     window.myConfirmExit = function () {
         myEl('myExitModal').style.display = 'none';
         if (!MY.scored) {
@@ -458,7 +467,7 @@
         try { changeTheme('space'); } catch (e) { }
     }
     function myStop() {
-        MY.on = false; MY.started = false; MY.dead = false;
+        MY.on = false; MY.started = false; MY.dead = false; MY.exitPaused = false;
         cancelAnimationFrame(MY.raf);
         clearInterval(MY.cdTimer);
         clearTimeout(MY.lpTimer);
@@ -474,6 +483,7 @@
             else window.myRequestExit();
             return;
         }
+        if (MY.exitPaused) return;
         const k = (e.key || '').toLowerCase();
         if (k === 'm') { e.preventDefault(); window.myToggleMute(); }
         else if (k === 'f') { e.preventDefault(); window.myToggleFlagMode(); }
