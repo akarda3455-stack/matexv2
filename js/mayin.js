@@ -85,6 +85,7 @@
     function myComboTier() { return 1 + Math.min(3, Math.floor(MY.combo / 10)); }
 
     window.startMayinFromMode = function () {
+        window.matexRevive.reset();
         try { isInTest = true; stopBgMusic(); } catch (e) { }
         hideAllMainScreens();
         myEl('mayinGameScreen').style.display = 'block';
@@ -270,11 +271,20 @@
         if (flagged !== cell.adj) { MY_SFX.wrong(); return; }
         const hidden = nb.filter(function (n) { return MY.cells[n].state === 'hidden'; });
         hidden.forEach(function (n) {
-            if (!MY.dead) myReveal(n);
+            if (!MY.dead && MY.started) myReveal(n);
         });
     }
 
-    function myTimeUp() {
+    function myTimeUp(final = false) {
+        if (!final && !window.matexAdmin) {
+            MY.started = false; cancelAnimationFrame(MY.raf);
+            window.matexRevive.offer({
+                note: 'Mayın Tarlası: süre yenilenir; açılan kareler ve puanın korunur.',
+                resume() { MY.timeLeft = MY.timeMax; MY.levelStart = performance.now(); MY.started = true; myUpdateUI(); myStartLoop(); },
+                decline() { myTimeUp(true); }
+            });
+            return;
+        }
         MY.dead = true;
         MY.started = false;
         cancelAnimationFrame(MY.raf);
@@ -295,7 +305,16 @@
         setTimeout(function () { myGameOver(false); }, 900);
     }
 
-    function myDie(i) {
+    function myDie(i, final = false) {
+        if (!final && !window.matexAdmin) {
+            MY.started = false; cancelAnimationFrame(MY.raf);
+            window.matexRevive.offer({
+                note: 'Mayın Tarlası: bastığın mayın bayraklanır; mevcut tahta ve puanın korunur.',
+                resume() { MY.started = true; MY.levelStart = performance.now() - (MY.timeMax - MY.timeLeft) * 1000; myToggleFlag(i); myStartLoop(); },
+                decline() { myDie(i, true); }
+            });
+            return;
+        }
         MY.dead = true;
         MY.started = false;
         cancelAnimationFrame(MY.raf);
@@ -367,6 +386,7 @@
     };
 
     window.myRestartGame = function () {
+        window.matexRevive.reset();
         myEl('myGameOverOverlay').classList.remove('show');
         MY.score = 0; MY.level = 1; MY.scored = false;
         myStartLevel();
