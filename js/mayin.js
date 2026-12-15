@@ -232,7 +232,7 @@
         if (cell.state !== 'hidden') return;
         if (MY.firstClick) { myPlaceMines(i); MY.firstClick = false; }
 
-        if (cell.mine) { myDie(i); return; }
+        if (cell.mine) { if (window.matexAdmin) { myToggleFlag(i); return; } myDie(i); return; }
 
         let opened = 0;
         const stack = [i];
@@ -405,6 +405,7 @@
     function myStartLoop() { cancelAnimationFrame(MY.raf); MY.raf = requestAnimationFrame(myLoop); }
     function myLoop(t) {
         if (!MY.on || !MY.started) return;
+        if (window.matexAdmin) MY.levelStart = t - (MY.timeMax - MY.timeLeft) * 1000;
         const used = (t - MY.levelStart) / 1000;
         MY.timeLeft = Math.max(0, MY.timeMax - used);
         const pct = MY.timeLeft / MY.timeMax;
