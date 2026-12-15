@@ -43,7 +43,7 @@ const ZORLUKLAR = {
 };
 
 const EN_FAZLA_SORU = 30;
-const VARSAYILAN_MODEL = 'gemini-3.5-flash-lite';
+const VARSAYILAN_MODEL = 'gemini-2.5-flash';
 const YASAK_SIKLAR = /^(hepsi|hiçbiri|hepsi doğru|hiçbiri doğru değil|yukarıdakilerin hepsi|all of the above|none of the above)$/i;
 
 const SEMA = {
@@ -119,8 +119,8 @@ async function geminiyeSor(anahtar, model, istem) {
     const adres = geminiAdresi(model);
     // önce yeni, sonra eski json biçimi; ikisi de reddedilirse düz istek
     const bicimler = [
-        { responseFormat: { text: { mimeType: 'application/json', schema: SEMA } } },
         { responseMimeType: 'application/json', responseJsonSchema: SEMA },
+        { responseMimeType: 'application/json' },
         {}
     ];
     let sonHata = null;
@@ -220,7 +220,13 @@ async function soruUret(istek, ortam) {
 
     try {
         // birkaç soru elenebilir diye biraz fazla isteniyor
-        const metin = await geminiyeSor(anahtar, model, istemiHazirla(kategori, zorluk, adet + 3, dil, haric));
+        const modeller = [...new Set([model, 'gemini-2.5-flash-lite', 'gemini-2.0-flash'])];
+        let metin, sonHata;
+        for (const aday of modeller) {
+            try { metin = await geminiyeSor(anahtar, aday, istemiHazirla(kategori, zorluk, adet + 3, dil, haric)); break; }
+            catch (err) { sonHata = err; if (![404, 429, 503].includes(err.durum)) throw err; }
+        }
+        if (metin === undefined) throw sonHata;
         const veri = jsonCikar(metin);
         const sorular = sorulariAyikla(Array.isArray(veri) ? veri : veri?.sorular, adet, haric);
         if (!sorular.length) return cevap({ hata: 'Yapay zekâdan geçerli soru gelmedi' }, 502);
@@ -264,4 +270,23 @@ export function GET() {
 
 export function POST(istek) {
     return soruUret(istek, process.env);
+}
+
+// Vercel Node.js serverless function adapter. API keys remain server-side.
+export default async function handler(req, res) {
+    try {
+        const host = req.headers['x-forwarded-host'] || req.headers.host || 'localhost';
+        const headers = new Headers();
+        for (const [key, value] of Object.entries(req.headers)) if (value != null) headers.set(key, Array.isArray(value) ? value.join(', ') : value);
+        const opts = { method: req.method, headers };
+        if (req.method !== 'GET' && req.method !== 'HEAD') {
+            if (req.body !== undefined) opts.body = typeof req.body === 'string' ? req.body : JSON.stringify(req.body);
+            else { const chunks = []; for await (const c of req) chunks.push(c); opts.body = Buffer.concat(chunks); }
+        }
+        const request = new Request('https://' + host + (req.url || '/api/sorular'), opts);
+        const response = req.method === 'GET' ? await durumKontrol(process.env) : await soruUret(request, process.env);
+        res.statusCode = response.status;
+        response.headers.forEach((value, key) => res.setHeader(key, value));
+        res.end(await response.text());
+    } catch (err) { res.statusCode = 500; res.setHeader('Content-Type','application/json'); res.end(JSON.stringify({ hata: 'Sunucu isteği işleyemedi.' })); }
 }
