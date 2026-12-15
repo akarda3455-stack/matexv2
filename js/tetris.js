@@ -159,7 +159,10 @@
         const y = type === 'I' ? -1 : 0;
         TT.cur = { type: type, m: m, x: x, y: y };
         TT.pieces++;
-        if (ttCollide(m, x, y)) { ttGameOver(); return false; }
+        if (ttCollide(m, x, y)) {
+            if (window.matexAdmin) TT.grid = ttEmptyGrid();
+            else { ttGameOver(); return false; }
+        }
         ttDrawNext();
         return true;
     }
