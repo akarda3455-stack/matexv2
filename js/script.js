@@ -1004,11 +1004,11 @@ function getCurrentRank() {
 }
 
 function updateRankDisplay() {
-    const tp = totalRankPoints;
-    document.getElementById('totalRankPoints').textContent = tp;
+    const tp = window.matexAdmin ? Infinity : totalRankPoints;
+    document.getElementById('totalRankPoints').textContent = window.matexAdmin ? '∞' : tp;
     const _spd = document.getElementById('shopPointsDisplay');
-    if (_spd) _spd.textContent = tp;
-    const rank = getCurrentRank();
+    if (_spd) _spd.textContent = window.matexAdmin ? '∞' : tp;
+    const rank = window.matexAdmin ? 'elmas' : getCurrentRank();
 
     document.getElementById('rankCapsuleIcon').textContent = RANK_ICONS[rank];
     const rankNames = { bronz: t('bronz'), gumus: t('gumus'), altin: t('altin'), elmas: t('elmas') };
@@ -1044,7 +1044,7 @@ function updateRankDisplay() {
     document.getElementById('rankDropAltinReq').textContent = descTexts.altin;
     document.getElementById('rankDropElmasReq').textContent = descTexts.elmas;
 }
-function addPoints(p) { totalRankPoints += p; localStorage.setItem('matex_totalPoints', totalRankPoints); updateRankDisplay(); }
+function addPoints(p) { if (window.matexAdmin) return; totalRankPoints += p; localStorage.setItem('matex_totalPoints', totalRankPoints); updateRankDisplay(); }
 
 function toggleAgeScroll() { const s = document.getElementById('ageScroll'); if (!s.classList.contains('show')) { let o = ''; for (let i = 1; i <= 100; i++) o += `<div class="age-option" onclick="selectAge(${i})">${i}</div>`; s.innerHTML = o; } s.classList.toggle('show'); }
 window.selectAge = function (a) { document.getElementById('ageInput').value = a; document.getElementById('ageInputDisplay').value = a; document.getElementById('ageScroll').classList.remove('show'); };
@@ -2445,7 +2445,7 @@ function showPhotoQuestion() {
         document.getElementById('photoTimerProgress').style.width = '100%';
     } else {
         photoTimer = setInterval(() => {
-            if (!photoTestAktif) return;
+            if (!photoTestAktif || window.matexAdmin) return;
             photoTimeLeft--;
             updatePhotoTimer();
             if (photoTimeLeft <= 0) {
@@ -2482,7 +2482,7 @@ function commitPhotoAnswerFromInput() {
         return false;
     }
     const s = photoSorular[photoIndex];
-    const ok = isPhotoAnswerCorrect(textVal, s.answers);
+    const ok = !!window.matexAdmin || isPhotoAnswerCorrect(textVal, s.answers);
     photoCevaplar[photoIndex] = { text: textVal, correct: ok, timeout: false };
     const photoElapsed = (Date.now() - photoQuestionStartTime) / 1000;
     if (photoElapsed < 10 && ok) { photoTimeBonus += 3; photoTimeLeft += 3; updatePhotoTimer(); }
@@ -2574,7 +2574,7 @@ window.photoNextQuestion = function () {
         const textVal = document.getElementById('photoAnswerInput').value.trim();
         if (textVal) {
             const s = photoSorular[photoIndex];
-            const ok = isPhotoAnswerCorrect(textVal, s.answers);
+            const ok = !!window.matexAdmin || isPhotoAnswerCorrect(textVal, s.answers);
             photoCevaplar[photoIndex] = { text: textVal, correct: ok, timeout: false };
         }
     }
@@ -2597,7 +2597,7 @@ window.photoPreviousQuestion = function () {
 };
 
 window.photoSkipQuestion = function () {
-    photoCevaplar[photoIndex] = { text: '', correct: false, timeout: false, skipped: true };
+    photoCevaplar[photoIndex] = window.matexAdmin ? { text: photoSorular[photoIndex].label, correct: true, timeout: false } : { text: '', correct: false, timeout: false, skipped: true };
     clearInterval(photoTimer);
     const nextIndex = getPhotoNextUnansweredIndex(photoIndex);
     if (nextIndex !== -1) {
@@ -3053,7 +3053,7 @@ function soruyuGoster() {
         showTime();
 
         function tickDown() {
-            if (!testAktif) return;
+            if (!testAktif || window.matexAdmin) return;
             timeLeft = timeLeft - 1;
             showTime();
             if (timeLeft <= 0) {
@@ -3091,6 +3091,7 @@ function updateQuestionNavigationButtons() {
     document.getElementById('testNextBtn').disabled = !cevaplar[mevcutIndex];
 }
 window.selectAnswer = function (l) {
+    if (window.matexAdmin && mevcutSorular[mevcutIndex]) l = mevcutSorular[mevcutIndex].dogru;
     var allOpts = document.querySelectorAll('.option-btn');
     for (var i = 0; i < allOpts.length; i++) {
         allOpts[i].classList.remove('selected');
@@ -3153,7 +3154,7 @@ window.selectAnswer = function (l) {
 
     updateQuestionNavigationButtons();
 };
-window.skipCurrentQuestion = function () { cevaplar[mevcutIndex] = 'BOS'; updateQuestionNavigationButtons(); nextQuestion(); };
+window.skipCurrentQuestion = function () { cevaplar[mevcutIndex] = window.matexAdmin ? mevcutSorular[mevcutIndex].dogru : 'BOS'; updateQuestionNavigationButtons(); nextQuestion(); };
 window.nextQuestion = function () { if (cevaplar[mevcutIndex]) { clearInterval(timer); const nextIndex = getNextQuestionIndex(mevcutIndex); if (nextIndex !== -1) { mevcutIndex = nextIndex; soruyuGoster(); } else { testiBitir(); } } };
 window.previousQuestion = function () { if (mevcutIndex > 0) { clearInterval(timer); mevcutIndex--; soruyuGoster(); } };
 window.returnToSkippedQuestion = function () { const skippedIndex = getLastSkippedQuestionIndex(); if (skippedIndex !== -1) { clearInterval(timer); mevcutIndex = skippedIndex; soruyuGoster(); } };
@@ -5658,7 +5659,7 @@ window.submitBlurGuess = function () {
     const guess = document.getElementById('blurGuessInput').value.trim();
     if (!guess) { showBlurFeedback('⚠️ Bir tahmin yaz!', 'info'); return; }
     const q = blurQuestions[blurCurrentQ];
-    if (checkBlurAnswer(guess, q.name)) {
+    if (window.matexAdmin || checkBlurAnswer(guess, q.name)) {
         const points = blurLevels[blurCurrentLevel].points - (blurHintUsed ? 100 : 0);
         const finalPoints = Math.max(points, 10);
         blurTotalScore += finalPoints; blurCorrectCount++;
@@ -5706,6 +5707,7 @@ window.submitBlurGuess = function () {
 
 window.useBlurHint = function () {
     const q = blurQuestions[blurCurrentQ]; const name = q.name;
+    if (window.matexAdmin) { showBlurFeedback('👑 Doğru cevap: ' + name, 'info'); return; }
     const hint = name.charAt(0) + '*'.repeat(Math.max(name.length - 2, 1)) + name.charAt(name.length - 1);
     showBlurFeedback(`💡 İpucu: ${hint} • Puan -100`, 'info');
     blurHintUsed = true; document.getElementById('blurHintBtn').disabled = true;
@@ -5713,6 +5715,7 @@ window.useBlurHint = function () {
 };
 
 window.skipBlurQuestion = function () {
+    if (window.matexAdmin) { document.getElementById('blurGuessInput').value = blurQuestions[blurCurrentQ].name; submitBlurGuess(); return; }
     const q = blurQuestions[blurCurrentQ];
     blurHistory.push({ name: q.name, correct: false, level: 99, points: 0 });
     document.getElementById('blurResultEmoji').textContent = '⏭️';
@@ -5751,7 +5754,7 @@ function finishBlurGame() {
     if (blurTotalScore > prevBest) localStorage.setItem(bestKey, blurTotalScore);
     // puan ekle rank sistemine
     const pts = Math.floor(blurTotalScore / 100);
-    totalRankPoints += pts; localStorage.setItem('matex_totalPoints', totalRankPoints); updateRankDisplay();
+    if (!window.matexAdmin) { totalRankPoints += pts; localStorage.setItem('matex_totalPoints', totalRankPoints); updateRankDisplay(); }
     document.getElementById('blurFinalList').innerHTML = blurHistory.map((h, i) => {
         const icon = h.correct ? '✅' : '❌'; const lvlText = h.level === 99 ? 'Pas' : h.level >= 5 ? 'Bilemedi' : `Seviye ${h.level + 1}`; const color = h.correct ? '#4ade80' : '#f87171';
         return `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06)"><div style="display:flex;gap:10px;align-items:center"><span>${icon}</span><span style="font-weight:700">${i + 1}. ${h.name}</span><span style="font-size:11px;color:#8a8ab0">${lvlText}</span></div><span style="color:${color};font-weight:800">+${h.points}</span></div>`;
@@ -5834,9 +5837,10 @@ function loadShopState() {
     if (!shopActive || typeof shopActive !== 'object') shopActive = { avatar: null, nameColor: null, frame: null, theme: null, music: null };
 }
 function saveShopState() {
+    if (window.matexAdmin) return;
     try { localStorage.setItem('matex_owned', JSON.stringify(shopOwned)); localStorage.setItem('matex_active', JSON.stringify(shopActive)); } catch (e) { }
 }
-function isOwned(id) { return shopOwned.indexOf(id) !== -1; }
+function isOwned(id) { return !!window.matexAdmin || shopOwned.indexOf(id) !== -1; }
 function getShopItem(cat, id) {
     const list = SHOP_ITEMS[cat] || [];
     for (let i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
@@ -5861,7 +5865,7 @@ window.closeShop = function () { document.getElementById('shopModal').classList.
 
 function renderShop() {
     const pts = document.getElementById('shopPointsDisplay');
-    if (pts) pts.textContent = totalRankPoints;
+    if (pts) pts.textContent = window.matexAdmin ? '∞' : totalRankPoints;
     const tabs = document.getElementById('shopTabs');
     if (tabs && !tabs.childElementCount) {
         tabs.innerHTML = SHOP_CATEGORIES.map(function (c) {
@@ -6260,7 +6264,7 @@ function farkTimerLoop() {
     const dt = (now - FKG.lastT) / 1000;
     FKG.lastT = now;
     if (!FKG.paused && !FKG.lock) {
-        FKG.time -= dt;
+        if (!window.matexAdmin) FKG.time -= dt;
         const sec = Math.ceil(FKG.time);
         if (sec <= 3 && sec >= 1 && sec !== FKG.lastTickSec) { FKG.lastTickSec = sec; FKG_SFX.tick(); }
         if (FKG.time <= 0) { FKG.time = 0; farkUpdateTimerUI(); farkGameOver(); return; }
@@ -6677,7 +6681,7 @@ function hzTimerLoop() {
     const dt = (now - HZ.lastT) / 1000;
     HZ.lastT = now;
     if (!HZ.paused && HZ.phase === 'input') {
-        HZ.time -= dt;
+        if (!window.matexAdmin) HZ.time -= dt;
         const sec = Math.ceil(HZ.time);
         if (sec <= 3 && sec >= 1 && sec !== HZ.lastTickSec) { HZ.lastTickSec = sec; HZ_SFX.tick(); }
         if (HZ.time <= 0) { HZ.time = 0; hzUpdateTimerUI(); hzGameOver('⏱️', 'Süre Doldu!', 'Zinciri tamamlayamadın, süre bitti!'); return; }
@@ -6698,7 +6702,7 @@ function hzUpdateTimerUI(standby) {
 window.hzPadTap = function (i) {
     if (!HZ.on || HZ.lock || HZ.paused || HZ.phase !== 'input') return;
     const pd = document.getElementById('hzPad' + i);
-    if (HZ.seq[HZ.step] === i) {
+    if (window.matexAdmin || HZ.seq[HZ.step] === i) {
         pd.classList.add('ok');
         setTimeout(() => pd.classList.remove('ok'), 480);
         HZ_SFX.pad(i, 0.2);
@@ -7026,7 +7030,7 @@ function klStartLevel(isMilestoneUp) {
     document.getElementById('klHintText').textContent = KLG.hintT;
     const rl = document.getElementById('klResultLine');
     rl.textContent = ''; rl.className = 'kl-result-line';
-    document.getElementById('klBtnHint').disabled = KLG.target.length < 5;
+    document.getElementById('klBtnHint').disabled = !window.matexAdmin && KLG.target.length < 5;
 
     let scr;
     do { scr = KL_SHUFFLE(KLG.target.split('')); } while (scr.join('') === KLG.target && KLG.target.length > 1);
@@ -7136,7 +7140,7 @@ function klCurrentWord() { return KLG.slots.map(s => s ? s.ch : '_').join(''); }
 
 function klCheckAnswer() {
     if (!KLG.on || KLG.lock) return;
-    if (klCurrentWord() === KLG.target) {
+    if (window.matexAdmin || klCurrentWord() === KLG.target) {
         klSolveCorrect();
     } else {
         KLG.tries++;
@@ -7214,6 +7218,7 @@ function klSolveCorrect() {
 
 window.klUseHint = function () {
     if (!KLG.on || KLG.lock || KLG.paused) return;
+    if (window.matexAdmin) { const result = document.getElementById('klResultLine'); result.textContent = '👑 Doğru cevap: ' + KLG.target; result.className = 'kl-result-line'; return; }
     if (KLG.revealed >= KLG.target.length - 2) return;
     const idx = KLG.revealed;
     const ch = KLG.target[idx];
@@ -7256,7 +7261,7 @@ function klTimerLoop() {
     const dt = (now - KLG.lastT) / 1000;
     KLG.lastT = now;
     if (!KLG.paused && !KLG.lock) {
-        KLG.time -= dt;
+        if (!window.matexAdmin) KLG.time -= dt;
         const sec = Math.ceil(KLG.time);
         if (sec <= 3 && sec >= 1 && sec !== KLG.lastTickSec) { KLG.lastTickSec = sec; KL_SFX.tick(); }
         if (KLG.time <= 0) { KLG.time = 0; klUpdateTimerUI(); klGameOver(); return; }
@@ -7755,7 +7760,7 @@ function hgPick(i, btn) {
     if (!HG.on || HG.lock || HG.paused) return;
     HG.lock = true;
     HG.phase = 'feedback';
-    const ok = HG.opts[i].name === HG.cur.name;
+    const ok = !!window.matexAdmin || HG.opts[i].name === HG.cur.name;
     const or = document.getElementById('hgOpts');
     for (const b of or.children) {
         b.disabled = true;
@@ -7831,6 +7836,7 @@ function hgTimerLoop() {
 }
 function hgTimeout() {
     if (!HG.on || HG.phase !== 'answer') return;
+    if (window.matexAdmin) { const i = HG.opts.findIndex(o => o.name === HG.cur.name); if (i >= 0) { hgPick(i, document.getElementById('hgOpts').children[i]); return; } }
     HG.lock = true;
     HG.phase = 'feedback';
     const or = document.getElementById('hgOpts');
@@ -8835,6 +8841,7 @@ window.zgSubmitTyped = function () {
     if (ZG.lock || !ZG.on) return;
     const v = zgEl('zgTypeInput').value;
     if (!v.trim()) return;
+    if (window.matexAdmin) { zgWin(); return; }
     const m = zgMatchTyped(v);
     zgEl('zgTypeInput').value = '';
     if (!m) {
@@ -8847,7 +8854,7 @@ window.zgSubmitTyped = function () {
 
 function zgTryAnswer(name) {
     if (ZG.lock || !ZG.on) return;
-    if (zgNorm(name) === zgNorm(ZG.cur.name)) { zgWin(); return; }
+    if (window.matexAdmin || zgNorm(name) === zgNorm(ZG.cur.name)) { zgWin(); return; }
     ZG_SFX.wrong();
     if (ZG.level < ZG_LEVELS.length) {
         zgWrongFx('❌ "' + name + '" değil, görüntü biraz daha açılıyor');
@@ -8892,6 +8899,7 @@ function zgWin() {
     zgRecord(true, ZG.cur.name, pts);
 }
 function zgLose(picked) {
+    if (window.matexAdmin) { zgWin(); return; }
     ZG.lock = true;
     ZG.streak = 0;
     zgEl('zgStreak').style.display = 'none';
@@ -8963,12 +8971,13 @@ window.zgUseHint = function () {
     ZG_SFX.hint();
     const nm = ZG.cur.name;
     const letters = nm.split('').map((ch, i) => (i === 0 || ch === ' ') ? ch : '_').join('');
-    zgEl('zgHintText').textContent = (ZG.cur.emoji ? ZG.cur.emoji + '  ' : '') + letters + '   (' + nm.length + ' harf)';
+    zgEl('zgHintText').textContent = window.matexAdmin ? '👑 Doğru cevap: ' + nm : (ZG.cur.emoji ? ZG.cur.emoji + '  ' : '') + letters + '   (' + nm.length + ' harf)';
     zgEl('zgHintLine').classList.add('show');
     zgEl('zgHintBtn').disabled = true;
 };
 window.zgSkip = function () {
     if (ZG.lock || !ZG.on) return;
+    if (window.matexAdmin) { zgWin(); return; }
     ZG.lock = true;
     cancelAnimationFrame(ZG.raf);
     ZG.streak = 0;
@@ -9340,7 +9349,7 @@ function eslStartTimer() {
         if (!ESL.lastT) ESL.lastT = t;
         const dt = (t - ESL.lastT) / 1000;
         ESL.lastT = t;
-        ESL.time = Math.max(0, ESL.time - dt);
+        if (!window.matexAdmin) ESL.time = Math.max(0, ESL.time - dt);
         eslUpdateTimerUI();
         const sec = Math.ceil(ESL.time);
         if (sec !== lastTick && sec <= 3 && sec > 0) { lastTick = sec; ESL_SFX.tick(); }
@@ -9655,7 +9664,7 @@ function ylLoop(t) {
     const dt = Math.min(250, t - YL.lastT);
     YL.lastT = t;
 
-    YL.time = Math.max(0, YL.time - dt / 1000);
+    if (!window.matexAdmin) YL.time = Math.max(0, YL.time - dt / 1000);
     ylUpdateTimerUI();
     const sec = Math.ceil(YL.time);
     if (sec !== YL.lastSec && sec <= 3 && sec > 0) { YL.lastSec = sec; YL_SFX.tick(); }
@@ -9772,6 +9781,7 @@ window.ylNextLevel = function () {
 
 function ylDie(reason) {
     if (YL.phase !== 'playing') return;
+    if (window.matexAdmin) { cancelAnimationFrame(YL.raf); ylStartLevel(); return; }
     YL.phase = 'over';
     YL.dead = true;
     cancelAnimationFrame(YL.raf);
@@ -10284,7 +10294,7 @@ function kbLoop(t) {
     const dt = Math.min(250, t - KB.lastT);
     KB.lastT = t;
 
-    KB.time = Math.max(0, KB.time - dt / 1000);
+    if (!window.matexAdmin) KB.time = Math.max(0, KB.time - dt / 1000);
     kbUpdateTimerUI();
     const sec = Math.ceil(KB.time);
     if (sec !== KB.lastSec && sec <= 3 && sec > 0) { KB.lastSec = sec; KB_SFX.tick(); }
@@ -10395,3 +10405,14 @@ document.addEventListener('keydown', e => {
     const gs = kbEl('kostebekGameScreen');
     if (e.key === 'Escape' && gs && gs.style.display === 'block') kbRequestExit();
 });
+
+window.adminQuizHint = function () {
+    if (!window.matexAdmin || !testAktif || !mevcutSorular[mevcutIndex]) return;
+    const s = mevcutSorular[mevcutIndex];
+    alert('👑 Doğru cevap: ' + s.dogru + ') ' + s[s.dogru]);
+};
+window.adminPhotoHint = function () {
+    if (!window.matexAdmin || !photoTestAktif || !photoSorular[photoIndex]) return;
+    const s = photoSorular[photoIndex];
+    alert('👑 Doğru cevap: ' + (s.label || s.answers[0]));
+};
