@@ -1182,7 +1182,7 @@ document.addEventListener('click', function (e) {
         target.closest('.option-btn') || target.closest('.nav-btn') || target.closest('.back-btn') ||
         target.closest('.primary-btn') || target.closest('.mode-card') || target.closest('.language-card') ||
         target.closest('.lang-dropdown-item') || target.closest('.answer-mode-option') ||
-        target.closest('.rank-capsule') || target.closest('.social-btn') || target.closest('.avatar-btn') ||
+        target.closest('.rank-capsule') || target.closest('.avatar-btn') ||
         target.closest('.gender-option') || target.closest('.avatar-option') || target.closest('.sound-toggle-btn')) {
         playClickSound();
     }
@@ -9608,7 +9608,9 @@ window.ylCancelExit = function () {
 };
 
 function ylStartGame() {
-    window.matexRevive.reset();
+    if (window.matexRevive) window.matexRevive.reset();
+    ylClearTimers();
+    cancelAnimationFrame(YL.raf);
     ylInitAudio();
     YL.on = true; YL.paused = false; YL.lock = true; YL.dead = false;
     YL.level = 1; YL.score = 0; YL.streak = 0;
@@ -9634,8 +9636,9 @@ window.ylRestartGame = function () {
 function ylFitCanvas() {
     const cv = ylEl('ylCanvas');
     if (!cv) return;
-    const avail = Math.min(window.innerWidth - 48, window.innerHeight - 330);
-    const size = Math.max(255, Math.min(510, Math.floor(avail)));
+    // Leave room for the heading, start button and the four touch controls.
+    const avail = Math.min(window.innerWidth - 52, window.innerHeight - 320);
+    const size = Math.max(140, Math.min(510, Math.floor(avail)));
     cv.style.width = size + 'px';
     cv.style.height = size + 'px';
 }
@@ -9680,7 +9683,8 @@ window.ylBeginPlay = function () {
 };
 
 function ylCountdown(n) {
-    if (!YL.on) return;
+    if (!YL.on || YL.phase !== 'countdown') return;
+    if (YL.paused) { ylLater(() => ylCountdown(n), 120); return; }
     const cd = ylEl('ylCountdown');
     if (n <= 0) {
         cd.style.display = 'none';
@@ -10042,7 +10046,10 @@ document.addEventListener('keydown', e => {
     }
 });
 window.ylSetDir = function (x, y) {
-    if (!YL.on || YL.lock || YL.paused || YL.phase !== 'playing') return;
+    if (!YL.on || YL.paused) return;
+    // Tapping an arrow can start the game; keep input during countdown as well.
+    if (YL.phase === 'ready') ylBeginPlay();
+    if (YL.phase !== 'playing' && YL.phase !== 'countdown') return;
     const q = YL.nextDirs;
     const last = q.length ? q[q.length - 1] : YL.dir;
     if ((x === -last.x && y === -last.y) || (x === last.x && y === last.y)) return;
