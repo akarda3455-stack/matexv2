@@ -11095,3 +11095,12 @@ canvas {
         padding: 6px 10px;
     }
 }
+/* The social links belong to the profile; a fixed footer blocked mobile buttons. */
+.social-media-container {
+    position: static; transform: none; width: max-content; max-width: 100%;
+    margin: 24px auto 12px; z-index: auto; flex-wrap: wrap; justify-content: center;
+}
+/* Game controls must stay tappable on small screens. */
+body.matex-playing .rank-system-left,
+body.matex-playing .sound-toggle-btn { display: none !important; }
+#ylStartButton[hidden] { display: none !important; }
