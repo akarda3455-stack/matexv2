@@ -161,7 +161,15 @@
         TT.pieces++;
         if (ttCollide(m, x, y)) {
             if (window.matexAdmin) TT.grid = ttEmptyGrid();
-            else { ttGameOver(); return false; }
+            else {
+                TT.started = false;
+                window.matexRevive.offer({
+                    note: 'Tetris: üstteki dört satır temizlenir; puanın ve seviyen korunur.',
+                    resume() { for (let row = 0; row < 4; row++) TT.grid[row].fill(null); TT.started = true; TT.lastTs = 0; ttDrawNext(); },
+                    decline() { ttGameOver(); }
+                });
+                return false;
+            }
         }
         ttDrawNext();
         return true;
@@ -423,6 +431,7 @@
         ttReset();
     };
     function ttReset() {
+        window.matexRevive.reset();
         TT.grid = ttEmptyGrid();
         TT.queue = []; TT.bag = [];
         TT.score = 0; TT.lines = 0; TT.level = 1;
