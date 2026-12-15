@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
@@ -16,14 +17,11 @@
 </head>
 
 <body oncontextmenu="return false;" ondragstart="return false;">
-    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-overlay" id="loadingOverlay">
         <div class="loading-spinner"></div>
         <div class="loading-text">Sorular Hazırlanıyor...</div>
-        <div id="loadingDetail"
-            style="color:#9fb8ff;font-size:13px;max-width:420px;text-align:center;line-height:1.45;"></div>
-        <button onclick="soruYuklemeIptal()"
-            style="background:rgba(255,255,255,.08);color:#e5e7eb;border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 26px;font-size:14px;font-weight:700;cursor:pointer;">↩
-            İptal</button>
+        <div id="loadingDetail" style="color:#9fb8ff;font-size:13px;max-width:420px;text-align:center;line-height:1.45;"></div>
+        <button onclick="soruYuklemeIptal()" style="background:rgba(255,255,255,.08);color:#e5e7eb;border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 26px;font-size:14px;font-weight:700;cursor:pointer;">↩ İptal</button>
     </div>
 
     <!-- arma -->
@@ -2423,19 +2421,18 @@
     </div>
 </body>
 <script>
-    /* ===== Moderatör & Can — EKRANDA TAMAMEN KAPALI (kod olduğu gibi kalır) ===== */
-    (function () {
-        try {
-            window.moderatorMode = false;
-            try { document.body.classList.remove('moderator-mode'); } catch (e) { }
-            try { localStorage.removeItem('matex_moderator'); localStorage.removeItem('matex_moderator_name'); } catch (e) { }
-            window.offerRevive = function () { return false; };
-            window.__modHint = null;
-            if (typeof window.updateModHintBtn === 'function') { try { window.updateModHintBtn(); } catch (e) { } }
-            if (typeof updateRankDisplay === 'function') { try { updateRankDisplay(); } catch (e) { } }
-        } catch (e) { }
-    })();
+/* ===== Moderatör & Can — EKRANDA TAMAMEN KAPALI (kod olduğu gibi kalır) ===== */
+(function () {
+    try {
+        window.moderatorMode = false;
+        try { document.body.classList.remove('moderator-mode'); } catch (e) { }
+        try { localStorage.removeItem('matex_moderator'); localStorage.removeItem('matex_moderator_name'); } catch (e) { }
+        window.offerRevive = function () { return false; };
+        window.__modHint = null;
+        if (typeof window.updateModHintBtn === 'function') { try { window.updateModHintBtn(); } catch (e) { } }
+        if (typeof updateRankDisplay === 'function') { try { updateRankDisplay(); } catch (e) { } }
+    } catch (e) { }
+})();
 </script>
 </body>
-
 </html>
