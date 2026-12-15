@@ -5,6 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>MATEX</title>
+    <meta name="theme-color" content="#10113b">
+    <meta name="application-name" content="MATEX">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="MATEX">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="shortcut icon" href="favicon.ico" />
@@ -17,12 +22,14 @@
 </head>
 
 <body oncontextmenu="return false;" ondragstart="return false;">
+    <button id="matexInstall" type="button" hidden style="position:fixed;right:12px;bottom:12px;z-index:9999;border:0;border-radius:14px;padding:12px 16px;background:#6b4eff;color:white;font-weight:800;box-shadow:0 4px 18px #0008;">📲 MATEX’i yükle</button>
     <div class="loading-overlay" id="loadingOverlay">
         <div class="loading-spinner"></div>
         <div class="loading-text">Sorular Hazırlanıyor...</div>
         <div id="loadingDetail"
             style="color:#9fb8ff;font-size:13px;max-width:420px;text-align:center;line-height:1.45;"></div>
-        <button onclick="soruYuklemeIptal()"
+        <button id="loadingRetryBtn" onclick="soruYuklemeIptal(); startTest()" style="display:none;background:#3949ab;color:white;border:0;border-radius:12px;padding:10px 26px;font-weight:700;">🔄 Tekrar dene</button>
+        <button id="loadingCancelBtn" onclick="soruYuklemeIptal()"
             style="background:rgba(255,255,255,.08);color:#e5e7eb;border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 26px;font-size:14px;font-weight:700;cursor:pointer;">↩
             İptal</button>
     </div>
@@ -2439,4 +2446,5 @@
 </script>
 </body>
 
+<script src="js/pwa.js"></script>
 </html>
