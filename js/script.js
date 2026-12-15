@@ -6153,6 +6153,7 @@ window.quitFarkToMode = function () {
 };
 
 function farkStartGame() {
+    window.matexRevive.reset();
     farkInitAudio();
     FKG.on = true; FKG.paused = false;
     FKG.level = 1; FKG.score = 0; FKG.streak = 0; FKG.finds = 0;
@@ -6403,7 +6404,16 @@ function farkBurstAt(cell) {
     }
 }
 
-function farkGameOver() {
+function farkGameOver(final = false) {
+    if (!final && !window.matexAdmin) {
+        FKG.paused = true; cancelAnimationFrame(FKG.raf);
+        window.matexRevive.offer({
+            note: 'Farkı Bul: süre yenilenir; seviye ve puanın korunur.',
+            resume() { FKG.time = FKG.timeMax; FKG.lastTickSec = 99; FKG.lastT = performance.now(); FKG.paused = false; farkUpdateTimerUI(); farkTimerLoop(); },
+            decline() { farkGameOver(true); }
+        });
+        return;
+    }
     FKG.on = false;
     cancelAnimationFrame(FKG.raf);
     FKG_SFX.over();
@@ -6581,6 +6591,7 @@ window.hzGoProfile = function () {
 };
 
 function hzStartGame() {
+    window.matexRevive.reset();
     hzInitAudio();
     HZ.on = true; HZ.paused = false;
     HZ.level = 1; HZ.score = 0; HZ.seq = []; HZ.step = 0; HZ.phase = 'idle';
@@ -6801,8 +6812,17 @@ function hzFloatTxt(x, y, txt, color) {
     setTimeout(() => s.remove(), 1000);
 }
 
-function hzGameOver(emoji, title, sub) {
+function hzGameOver(emoji, title, sub, final = false) {
     if (!HZ.on) return;
+    if (!final && !window.matexAdmin) {
+        hzClearTimers(); cancelAnimationFrame(HZ.raf); HZ.phase = 'revive'; HZ.lock = true;
+        window.matexRevive.offer({
+            note: 'Hafıza: aynı seviyenin ışık dizisi yeniden gösterilir; puanın korunur.',
+            resume() { HZ.time = HZ.timeMax; HZ.lastTickSec = 99; hzPlaySequence(); },
+            decline() { hzGameOver(emoji, title, sub, true); }
+        });
+        return;
+    }
     HZ.on = false; HZ.phase = 'over';
     hzClearTimers();
     cancelAnimationFrame(HZ.raf);
@@ -6995,6 +7015,7 @@ window.klGoProfile = function () {
 };
 
 function klStartGame() {
+    window.matexRevive.reset();
     klInitAudio();
     KLG.on = true; KLG.paused = false;
     KLG.level = 1; KLG.score = 0; KLG.solved = 0; KLG.streak = 0;
@@ -7309,8 +7330,17 @@ function klFloatTxt(x, y, txt, color) {
     setTimeout(() => s.remove(), 1000);
 }
 
-function klGameOver() {
+function klGameOver(final = false) {
     if (!KLG.on) return;
+    if (!final && !window.matexAdmin) {
+        cancelAnimationFrame(KLG.raf); klClearTimers(); KLG.lock = true;
+        window.matexRevive.offer({
+            note: 'Karma Kelime: süre yenilenir; mevcut kelimen ve puanın korunur.',
+            resume() { KLG.time = KLG.timeMax; KLG.lastTickSec = 99; KLG.lastT = performance.now(); KLG.lock = false; klUpdateTimerUI(); klTimerLoop(); },
+            decline() { klGameOver(true); }
+        });
+        return;
+    }
     KLG.on = false;
     klClearTimers();
     cancelAnimationFrame(KLG.raf);
@@ -9170,6 +9200,7 @@ function eslClearTimers() { ESL.timers.forEach(id => clearTimeout(id)); ESL.time
 function eslLater(fn, ms) { const id = setTimeout(fn, ms); ESL.timers.push(id); return id; }
 
 function eslStartGame() {
+    window.matexRevive.reset();
     eslInitAudio();
     ESL.on = true; ESL.paused = false; ESL.lock = false;
     ESL.level = 1; ESL.score = 0; ESL.streak = 0; ESL.combo = 0;
@@ -9395,8 +9426,17 @@ window.eslNextLevel = function () {
     eslUpdateUI();
 };
 
-function eslGameOver() {
+function eslGameOver(final = false) {
     cancelAnimationFrame(ESL.raf);
+    if (!final && !window.matexAdmin) {
+        ESL.paused = true;
+        window.matexRevive.offer({
+            note: 'Eşleştirme: süre yenilenir; açtığın çiftler ve puanın korunur.',
+            resume() { ESL.time = ESL.timeMax; ESL.paused = false; ESL.lastT = 0; eslUpdateTimerUI(); eslStartTimer(); },
+            decline() { eslGameOver(true); }
+        });
+        return;
+    }
     ESL_SFX.gameOver();
     eslShowGameOver(false);
 }
@@ -9565,6 +9605,7 @@ window.ylCancelExit = function () {
 };
 
 function ylStartGame() {
+    window.matexRevive.reset();
     ylInitAudio();
     YL.on = true; YL.paused = false; YL.lock = true; YL.dead = false;
     YL.level = 1; YL.score = 0; YL.streak = 0;
@@ -9779,9 +9820,26 @@ window.ylNextLevel = function () {
     ylStartLevel();
 };
 
-function ylDie(reason) {
+function ylDie(reason, final = false) {
     if (YL.phase !== 'playing') return;
     if (window.matexAdmin) { cancelAnimationFrame(YL.raf); ylStartLevel(); return; }
+    if (!final) {
+        YL.phase = 'revive'; cancelAnimationFrame(YL.raf);
+        window.matexRevive.offer({
+            note: 'Yılan: puanın ve yediğin yemler korunur; devam için güvenli bir yön seçilir.',
+            resume() {
+                const h = YL.snake[0], body = new Set(YL.snake.slice(0, -1).map(s => s.x + ',' + s.y));
+                const dirs = [{x:1,y:0},{x:0,y:1},{x:-1,y:0},{x:0,y:-1}];
+                const safe = dirs.find(d => h.x+d.x >= 0 && h.x+d.x < YL.gridSize && h.y+d.y >= 0 && h.y+d.y < YL.gridSize && !body.has((h.x+d.x)+','+(h.y+d.y)));
+                if (safe) YL.dir = safe;
+                else { const mid = Math.floor(YL.gridSize / 2); YL.snake = [{x:mid,y:mid},{x:mid-1,y:mid},{x:mid-2,y:mid}]; YL.dir = {x:1,y:0}; ylSpawnFood(); }
+                YL.nextDirs = []; YL.time = YL.timeMax; YL.acc = 0; YL.lastT = 0; YL.phase = 'playing'; YL.dead = false;
+                ylUpdateTimerUI(); ylDraw(); YL.raf = requestAnimationFrame(ylLoop);
+            },
+            decline() { YL.phase = 'playing'; ylDie(reason, true); }
+        });
+        return;
+    }
     YL.phase = 'over';
     YL.dead = true;
     cancelAnimationFrame(YL.raf);
@@ -10128,6 +10186,7 @@ function kbBuildBoard() {
 }
 
 function kbStartGame() {
+    window.matexRevive.reset();
     kbInitAudio();
     KB.on = true; KB.paused = false;
     KB.level = 1; KB.score = 0; KB.streak = 0;
@@ -10350,8 +10409,17 @@ window.kbNextLevel = function () {
     kbStartLevel();
 };
 
-function kbGameOver() {
+function kbGameOver(final = false) {
     if (KB.phase !== 'playing') return;
+    if (!final && !window.matexAdmin) {
+        KB.phase = 'revive'; cancelAnimationFrame(KB.raf); kbClearTimers(); kbHideAllMoles();
+        window.matexRevive.offer({
+            note: 'Köstebek: süre yenilenir; seviye, vuruşların ve puanın korunur.',
+            resume() { KB.time = KB.timeMax; KB.lastT = 0; KB.lastSec = -1; KB.phase = 'playing'; kbUpdateTimerUI(); kbScheduleSpawn(); KB.raf = requestAnimationFrame(kbLoop); },
+            decline() { KB.phase = 'playing'; kbGameOver(true); }
+        });
+        return;
+    }
     KB.phase = 'over';
     cancelAnimationFrame(KB.raf);
     kbClearTimers();
