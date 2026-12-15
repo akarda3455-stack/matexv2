@@ -2049,10 +2049,10 @@ function normalizeAnswer(s) {
 
 function isPhotoAnswerCorrect(userText, answers) {
     const u = normalizeAnswer(userText);
-    if (!u) return false;
+    if (u.length < 2) return false;
     return (answers || []).some(a => {
         const n = normalizeAnswer(a);
-        return u === n || u.includes(n) || n.includes(u);
+        return n.length >= 2 && (u === n || (u.length >= 3 && (u.includes(n) || n.includes(u))));
     });
 }
 
@@ -2892,15 +2892,18 @@ function yuklemeEkrani(durum, hata) {
     if (durum === 'hata') {
         if (hata && hata.durum === 429) {
             yazi = t('soruKotasiDoldu');
+            detay = hata.message || '';
         } else if (hata && hata.durum) {
             yazi = t('sorularHazirlanamadi');
             detay = hata.message;
         } else {
             yazi = t('sorularYuklenemedi');
+            detay = hata?.message || '';
         }
     }
+    const retry = id('loadingRetryBtn'); if (retry) retry.style.display = durum === 'hata' ? 'inline-block' : 'none';
     ekran.querySelector('.loading-text').textContent = yazi;
-     const _ld = id('loadingDetail'); if (_ld) _ld.textContent = detay;
+    const _ld = id('loadingDetail'); if (_ld) _ld.textContent = detay;
 }
 
 window.soruYuklemeIptal = function () {
@@ -6135,6 +6138,7 @@ window.startFarkFromMode = function () {
     farkStartGame();
 };
 window.quitFarkToMode = function () {
+    isInTest = false; if (soundEnabled) startBgMusic();
     FKG.on = false; FKG.paused = false;
     cancelAnimationFrame(FKG.raf);
     document.getElementById('farkOverlay').classList.remove('show');
@@ -6558,12 +6562,14 @@ function hzStopAll() {
     hzHideLayers();
 }
 window.hzQuitToMode = function () {
+    isInTest = false; if (soundEnabled) startBgMusic();
     hzStopAll();
     hideAllMainScreens();
     document.getElementById('modeScreen').style.display = 'block';
     changeTheme('space');
 };
 window.hzGoProfile = function () {
+    isInTest = false; if (soundEnabled) startBgMusic();
     hzStopAll();
     hideAllMainScreens();
     document.getElementById('profileScreen').style.display = 'block';
@@ -6970,12 +6976,14 @@ function klStopAll() {
     klHideLayers();
 }
 window.klQuitToMode = function () {
+    isInTest = false; if (soundEnabled) startBgMusic();
     klStopAll();
     hideAllMainScreens();
     document.getElementById('modeScreen').style.display = 'block';
     changeTheme('space');
 };
 window.klGoProfile = function () {
+    isInTest = false; if (soundEnabled) startBgMusic();
     klStopAll();
     hideAllMainScreens();
     document.getElementById('profileScreen').style.display = 'block';
@@ -7535,6 +7543,7 @@ window.startHizliFromMode = function () {
     changeTheme('space');
 };
 window.hgBackToMode = function () {
+    isInTest = false; if (soundEnabled) startBgMusic();
     hgStopAll();
     hideAllMainScreens();
     document.getElementById('modeScreen').style.display = 'block';
@@ -7555,6 +7564,7 @@ window.hgGoCats = function () {
     hgRenderCats();
 };
 window.hgGoProfile = function () {
+    isInTest = false; if (soundEnabled) startBgMusic();
     hgStopAll();
     hideAllMainScreens();
     document.getElementById('profileScreen').style.display = 'block';
