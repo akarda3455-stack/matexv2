@@ -90,25 +90,6 @@ body {
             transform: translateY(-2px);
         }
 
-        .social-btn.instagram {
-            display: none;
-        }
-
-        .social-media-container {
-            bottom: 10px;
-            left: 50%;
-            right: auto;
-            transform: translateX(-50%);
-            padding: 4px 10px;
-            gap: 8px;
-        }
-
-        .social-btn {
-            width: 34px;
-            height: 34px;
-            font-size: 16px;
-            border-radius: 12px;
-        }
     }
 
     .screen {
@@ -230,11 +211,6 @@ body {
 .feedback-btn:hover {
     background: linear-gradient(135deg, #3a7bd5, #8a2be2);
     transform: translateY(-2px);
-}
-
-.social-btn:hover {
-    transform: scale(1.1);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
 }
 
 .result-item:hover {
@@ -1006,54 +982,6 @@ body {
     text-align: center;
     margin-top: 5px;
     display: none;
-}
-
-.social-media-container {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 100;
-    display: flex;
-    gap: 12px;
-    background: rgba(10, 15, 30, 0.5);
-    backdrop-filter: blur(15px);
-    border: 2px solid rgba(0, 210, 255, 0.3);
-    border-radius: 50px;
-    padding: 8px 15px;
-}
-
-.social-btn {
-    width: 45px;
-    height: 45px;
-    border-radius: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    cursor: pointer;
-    transition: all 0.3s;
-    border: 2px solid rgba(0, 210, 255, 0.5);
-    text-decoration: none;
-}
-
-.social-btn.discord {
-    background: linear-gradient(135deg, #5865F2, #404EED);
-    color: white;
-}
-
-.social-btn.youtube {
-    background: linear-gradient(135deg, #FF0000, #CC0000);
-    color: white;
-}
-
-.social-btn.instagram {
-    background: linear-gradient(135deg, #833AB4, #E1306C, #FCAF45);
-    color: white;
-}
-
-.social-btn.movyra {
-    background: linear-gradient(135deg, #e50914, #b20710);
-    color: white;
 }
 
 .animated-bg {
@@ -11121,4 +11049,20 @@ body.matex-playing .sound-toggle-btn { display: none !important; }
 @media (min-width: 601px) {
     body { padding-top: 95px; }
     body.matex-playing { padding-top: 15px; }
+}
+
+/* Snake: keep the full board and all directional controls visible on phones. */
+#yilanGameScreen .game-screen-inner { gap: 5px !important; justify-content: flex-start !important; }
+#yilanGameScreen .logo-container { margin: 0; }
+#yilanGameScreen .logo-text { font-size: clamp(20px, 5vw, 30px) !important; }
+#yilanGameScreen .yl-info-row { gap: 5px; }
+#yilanGameScreen .yl-info-row .back-btn { padding: 8px 12px; font-size: 14px; }
+#yilanGameScreen .yl-info-row .blur-game-badge { padding: 5px 8px; font-size: 12px; }
+#yilanGameScreen .yl-canvas-wrap { margin: 2px auto; }
+#yilanGameScreen .yl-dpad { display: grid; grid-template-columns: repeat(3, 60px); grid-template-rows: repeat(2, 46px); gap: 5px; margin-top: 3px; }
+#yilanGameScreen .yl-dpad-btn { touch-action: manipulation; }
+@media (max-height: 650px) {
+  #yilanGameScreen { padding: 8px !important; }
+  #yilanGameScreen .yl-info-row .zg-icon-btn { width: 34px; height: 34px; }
+  #yilanGameScreen #ylStartButton { font-size: 16px; padding: 7px 16px !important; }
 }
