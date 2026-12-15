@@ -11095,12 +11095,30 @@ canvas {
         padding: 6px 10px;
     }
 }
-/* The social links belong to the profile; a fixed footer blocked mobile buttons. */
-.social-media-container {
-    position: static; transform: none; width: max-content; max-width: 100%;
-    margin: 24px auto 12px; z-index: auto; flex-wrap: wrap; justify-content: center;
-}
 /* Game controls must stay tappable on small screens. */
 body.matex-playing .rank-system-left,
 body.matex-playing .sound-toggle-btn { display: none !important; }
 #ylStartButton[hidden] { display: none !important; }
+
+/* Center the main view while keeping long screens scrollable. */
+.main-container { width: min(1300px, 100%); max-width: 100%; margin-inline: auto; }
+@media (max-width: 600px) {
+    body { padding: 78px 10px 20px; }
+    body.matex-playing { padding: 10px; }
+    .rank-system-left { top: 10px; left: 10px; }
+    .rank-capsule { padding: 7px 10px; gap: 6px; }
+    .sound-toggle-btn { top: 10px; left: auto; right: 10px; transform: none; }
+    .sound-toggle-btn:hover { transform: none; }
+}
+@media (max-width: 360px) {
+    .sound-toggle-btn { padding: 8px; }
+    .sound-toggle-btn .sound-toggle-label { display: none; }
+}
+@media (max-width: 400px) {
+    #profileScreen .button-group { flex-direction: column; gap: 12px; }
+    #profileScreen .button-group > button { width: 100%; }
+}
+@media (min-width: 601px) {
+    body { padding-top: 95px; }
+    body.matex-playing { padding-top: 15px; }
+}
