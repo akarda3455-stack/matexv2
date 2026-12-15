@@ -33,6 +33,16 @@
       </div>
     </div>
     <style>#adminModal[hidden],#matexInstall[hidden],#adminLoginForm[hidden],#adminLoggedIn[hidden]{display:none!important}</style>
+    <div id="reviveModal" hidden role="dialog" aria-modal="true" aria-labelledby="reviveTitle" style="position:fixed;inset:0;z-index:20000;background:rgba(3,5,24,.88);display:grid;place-items:center;padding:18px;">
+      <div style="box-sizing:border-box;width:min(100%,380px);padding:26px;border:1px solid #ef719f;border-radius:24px;background:linear-gradient(150deg,#28204d,#131830);color:white;text-align:center;box-shadow:0 15px 55px #0009;">
+        <div style="font-size:48px">💖</div><h2 id="reviveTitle" style="margin:5px 0 12px">Bir kalple devam et!</h2>
+        <p id="reviveNote" style="color:#dfdafa;line-height:1.5"></p>
+        <p style="font-weight:800">Kalp: <span id="revivePrice"></span><br><small style="font-weight:400;color:#c6c5db">Bakiyen: <span id="reviveBalance"></span></small></p>
+        <p id="reviveInfo" role="status" style="font-size:13px;color:#d7cce5;line-height:1.4"></p>
+        <div style="display:flex;gap:10px"><button id="reviveDecline" type="button" style="flex:1;padding:13px;border:1px solid #a8a2bb;border-radius:12px;background:#292e47;color:white;font-weight:bold;">Alma</button><button id="reviveBuy" type="button" style="flex:1;padding:13px;border:0;border-radius:12px;background:#ee528c;color:white;font-weight:bold;">💖 Kalp al</button></div>
+      </div>
+    </div>
+    <style>#reviveModal[hidden]{display:none!important}#reviveBuy:disabled{opacity:.45;cursor:not-allowed}</style>
     <div class="loading-overlay" id="loadingOverlay">
         <div class="loading-spinner"></div>
         <div class="loading-text">Sorular Hazırlanıyor...</div>
@@ -2460,4 +2470,5 @@
 
 <script src="js/pwa.js"></script>
 <script src="js/admin.js"></script>
+<script src="js/revive.js"></script>
 </html>
