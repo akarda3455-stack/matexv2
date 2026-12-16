@@ -22,8 +22,6 @@
 </head>
 
 <body oncontextmenu="return false;" ondragstart="return false;">
-    <button id="matexInstall" type="button" hidden style="position:fixed;right:12px;bottom:12px;z-index:9999;border:0;border-radius:14px;padding:12px 16px;background:#6b4eff;color:white;font-weight:800;box-shadow:0 4px 18px #0008;">📲 MATEX’i yükle</button>
-    <button id="adminButton" onclick="openAdmin()" style="position:fixed;left:12px;bottom:12px;z-index:9998;padding:10px 14px;border:1px solid #8e7fff;border-radius:13px;background:#17133deF;color:white;font-weight:800;">🔐 Admin</button>
     <div id="adminModal" hidden style="position:fixed;inset:0;z-index:10001;background:#000b;display:grid;place-items:center;padding:20px;" >
       <div style="width:min(100%,360px);background:#1b1b43;border:1px solid #8275d8;border-radius:20px;padding:24px;box-shadow:0 12px 45px #0009;color:white;">
         <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">👑 Admin</h2><button onclick="closeAdmin()" aria-label="Kapat" style="background:none;border:0;color:white;font-size:24px">×</button></div>
@@ -123,15 +121,6 @@
         <span class="sound-toggle-label" id="soundLabel">Ses Açık</span>
     </div>
 
-    <div class="social-media-container">
-        <a href="https://discord.com/users/tyrant3455" target="_blank" class="social-btn discord"><i
-                class="fab fa-discord"></i></a>
-        <a href="https://youtube.com/@ardaak3420" target="_blank" class="social-btn youtube"><i
-                class="fab fa-youtube"></i></a>
-        <a href="https://instagram.com/ardk.61" target="_blank" class="social-btn instagram"><i
-                class="fab fa-instagram"></i></a>
-        <a href="https://movyra.com.tr" target="_blank" class="social-btn movyra"><i class="fas fa-film"></i></a>
-    </div>
 
     <div class="animated-bg theme-space" id="animatedBg">
         <div id="animationContainer"></div>
@@ -424,6 +413,9 @@
                                 Emoji</button> <button class="avatar-btn"
                                 onclick="document.getElementById('galleryInput').click()">📁 Galeri</button> </div>
                         <button class="shop-fab" onclick="openShop()" title="Mağaza">🛒 Mağaza</button>
+    <button id="matexInstall" type="button" hidden style="margin:8px 4px;border:0;border-radius:14px;padding:12px 16px;background:#6b4eff;color:white;font-weight:800;box-shadow:0 4px 18px #0008;">📲 MATEX’i yükle</button>
+    <button id="adminButton" onclick="openAdmin()" style="margin:8px 4px;padding:10px 14px;border:1px solid #8e7fff;border-radius:13px;background:#17133deF;color:white;font-weight:800;">🔐 Admin</button>
+
                     </div>
                     <div class="form-section">
                         <div class="input-wrapper"><label>👤 Ad Soyad</label><input class="input-field"
@@ -478,6 +470,8 @@
                     </div>
                 </div>
             </div>
+
+
             <div class="button-group">
                 <button class="back-btn" onclick="fillRandomProfile()"
                     style="flex:none; padding:18px 26px; font-size:18px;">🎲 Rastgele</button>
@@ -497,23 +491,23 @@
             </div>
             <p class="subtitle" style="margin-bottom:10px;">Nasıl oynamak istersin?</p>
             <div class="mode-grid">
-                <div class="mode-card mode-card--text" id="modeTextCard" onclick="selectGameMode('text')">
+                <div class="mode-card mode-card--text" id="modeTextCard" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="selectGameMode('text')">
                     <div class="mode-card-icon">📝</div>
                     <div class="mode-card-title">Fotoğrafsız Soru</div>
                     <div class="mode-card-desc">Klasik çoktan seçmeli quiz. 30 kategori, şıklı sorular.</div>
                 </div>
-                <div class="mode-card mode-card--photo" id="modePhotoCard" onclick="selectGameMode('photo')">
+                <div class="mode-card mode-card--photo" id="modePhotoCard" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="selectGameMode('photo')">
                     <div class="mode-card-icon">🖼️</div>
                     <div class="mode-card-title">Fotoğraflı Soru</div>
                     <div class="mode-card-desc">Görseli gör, ismi yaz. Karakter / logo / bayrak tahmin et.</div>
                 </div>
-                <div class="mode-card mode-card--ombm" id="modeOmbmCard" onclick="selectGameMode('ombm')">
+                <div class="mode-card mode-card--ombm" id="modeOmbmCard" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="selectGameMode('ombm')">
                     <div class="mode-card-icon">⚔️</div>
                     <div class="mode-card-title">O mu Bu mu?</div>
                     <div class="mode-card-desc">Turnuva usulü: İkişer görsel, bir tercih! Şampiyonu seç.</div>
                 </div>
 
-                <div class="mode-card mode-card--siralama" id="modeSiralamaCard" onclick="selectGameMode('siralama')">
+                <div class="mode-card mode-card--siralama" id="modeSiralamaCard" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="selectGameMode('siralama')">
                     <div class="mode-card-icon">📊</div>
                     <div class="mode-card-title">Sıralama Oyunu</div>
                     <div class="mode-card-desc">Görselleri sürükle, 4 farklı seviyeye (Çok İyi'den Çok Kötü'ye)
@@ -521,42 +515,42 @@
                     </div>
                 </div>
 
-                <div class="mode-card mode-card--blur" id="modeBlurCard" onclick="selectGameMode('blur')">
+                <div class="mode-card mode-card--blur" id="modeBlurCard" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="selectGameMode('blur')">
                     <div class="mode-card-icon">👁️‍🗨️</div>
                     <div class="mode-card-title">Bulanık Tahmin</div>
                     <div class="mode-card-desc">Görsel bulanık başlar, erken bil çok puan al! 10 kategori, 5 seviye
                         netleşme.</div>
                 </div>
 
-                <div class="mode-card mode-card--hizli" id="modeHizliCard" onclick="selectGameMode('hizli')">
+                <div class="mode-card mode-card--hizli" id="modeHizliCard" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="selectGameMode('hizli')">
                     <div class="mode-card-icon">⚡</div>
                     <div class="mode-card-title">Hızlı Görsel</div>
                     <div class="mode-card-desc">Görsel tek anlığına flaşlanır ve kaybolur! 4 seçenekten doğrusunu
                         bul. 5 kategori, sonda sonuç ekranı.</div>
                 </div>
 
-                <div class="mode-card mode-card--hafiza" id="modeHafizaCard" onclick="selectGameMode('hafiza')">
+                <div class="mode-card mode-card--hafiza" id="modeHafizaCard" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="selectGameMode('hafiza')">
                     <div class="mode-card-icon">🧠</div>
                     <div class="mode-card-title">Hafıza Oyunu</div>
                     <div class="mode-card-desc">Işıklar sırayla yanıp söner! Diziyi ezberle, aynı sırayla tekrarla.
                         Seviye ilerledikçe zincir uzar, tempo hızlanır.</div>
                 </div>
 
-                <div class="mode-card mode-card--fark" id="modeFarkCard" onclick="selectGameMode('fark')">
+                <div class="mode-card mode-card--fark" id="modeFarkCard" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="selectGameMode('fark')">
                     <div class="mode-card-icon">🎯</div>
                     <div class="mode-card-title">Farkı Bul</div>
                     <div class="mode-card-desc">Aynı şekiller arasındaki farklı tonu bul! Seviye ilerledikçe ızgara
                         büyür, renkler birbirine yaklaşır. Her 5 seviyede rütbe atla!</div>
                 </div>
 
-                <div class="mode-card mode-card--kelime" id="modeKelimeCard" onclick="selectGameMode('kelime')">
+                <div class="mode-card mode-card--kelime" id="modeKelimeCard" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="selectGameMode('kelime')">
                     <div class="mode-card-icon">🔤</div>
                     <div class="mode-card-title">Karma Kelime</div>
                     <div class="mode-card-desc">Karışık harfleri doğru sırayla birleştir! İpucundan yararlan, süre
                         bitmeden çöz. Her 5 seviyede kelimeler uzar.</div>
                 </div>
 
-                <div class="mode-card mode-card--zoom" id="modeZoomCard" onclick="selectGameMode('zoom')">
+                <div class="mode-card mode-card--zoom" id="modeZoomCard" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="selectGameMode('zoom')">
                     <div class="mode-card-icon">🔍</div>
                     <div class="mode-card-title">Zoom Tahmin</div>
                     <div class="mode-card-desc">Görselin rastgele bir detayına zoomlanır! Yazarak tahmin et, her
@@ -571,49 +565,49 @@
                         kutucuklar artar. Hafızanı test et!</div>
                 </div>
 
-                <div class="mode-card mode-card--yilan" id="modeYilanCard" onclick="selectGameMode('yilan')">
+                <div class="mode-card mode-card--yilan" id="modeYilanCard" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="selectGameMode('yilan')">
                     <div class="mode-card-icon">🐍</div>
                     <div class="mode-card-title">Yılan Oyunu</div>
                     <div class="mode-card-desc">Klasik arcade! Yemleri ye, büyü ama duvara ve kendine çarpma. Altın
                         yemleri kaçırma, her seviye daha hızlı!</div>
                 </div>
 
-                <div class="mode-card mode-card--kostebek" id="modeKostebekCard" onclick="selectGameMode('kostebek')">
+                <div class="mode-card mode-card--kostebek" id="modeKostebekCard" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="selectGameMode('kostebek')">
                     <div class="mode-card-icon">🔨</div>
                     <div class="mode-card-title">Köstebek Vur</div>
                     <div class="mode-card-desc">Deliklerden çıkan köstebeklere hızlıca tıkla! 💣 bombalara vurma, ⭐
                         altın köstebekleri kaçırma. Seviye arttıkça tempo çıldırır!</div>
                 </div>
 
-                <div class="mode-card mode-card--renk" id="modeRenkCard" onclick="selectGameMode('renk')">
+                <div class="mode-card mode-card--renk" id="modeRenkCard" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="selectGameMode('renk')">
                     <div class="mode-card-icon">🎨</div>
                     <div class="mode-card-title">Renk Oyunu</div>
                     <div class="mode-card-desc">Hedef renk 5 saniye görünür, sonra kaybolur! Kendi paletinden tonu
                         yakala, birebir tutturan 500 puan alır. En sert oyun!</div>
                 </div>
 
-                <div class="mode-card mode-card--tepki" id="modeTepkiCard" onclick="selectGameMode('tepki')">
+                <div class="mode-card mode-card--tepki" id="modeTepkiCard" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="selectGameMode('tepki')">
                     <div class="mode-card-icon">🚦</div>
                     <div class="mode-card-title">Hızlı Tepki</div>
                     <div class="mode-card-desc">3-2-1 sayılır ama YEŞİL hemen yanmaz! Bazen 4 saniyede, bazen
                         10 saniyede, bazen sayı biter bitmez. Yeşili görünce bas, tepkin milisaniye ile ölçülür.</div>
                 </div>
 
-                <div class="mode-card mode-card--melodi" id="modeMelodiCard" onclick="selectGameMode('melodi')">
+                <div class="mode-card mode-card--melodi" id="modeMelodiCard" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="selectGameMode('melodi')">
                     <div class="mode-card-icon">🎵</div>
                     <div class="mode-card-title">Melodi Oyunu</div>
                     <div class="mode-card-desc">Ses kombinasyonunu dinle ("dı da dı dı da") ama notalar gizli! Kulağınla
                         deneyerek aynı sesi oluştur, TAMAM'a bas. Birebir tutturan 500 puan alır.</div>
                 </div>
 
-                <div class="mode-card mode-card--mayin" id="modeMayinCard" onclick="selectGameMode('mayin')">
+                <div class="mode-card mode-card--mayin" id="modeMayinCard" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="selectGameMode('mayin')">
                     <div class="mode-card-icon">💣</div>
                     <div class="mode-card-title">Mayın Tarlası</div>
                     <div class="mode-card-desc">Kutuları aç, mayınlardan kaç! Sıfırlar otomatik açılır, sayılar komşu
                         mayını söyler. 🚩 ile işaretle, 5 seviyede ızgara büyür: 8x8'den 12x12'ye.</div>
                 </div>
 
-                <div class="mode-card mode-card--tetris" id="modeTetrisCard" onclick="selectGameMode('tetris')">
+                <div class="mode-card mode-card--tetris" id="modeTetrisCard" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="selectGameMode('tetris')">
                     <div class="mode-card-icon">🧱</div>
                     <div class="mode-card-title">Tetris</div>
                     <div class="mode-card-desc">Klasik blok düşürme! 7 parça (I, O, T, S, Z, J, L) yukarıdan iner;
@@ -622,7 +616,7 @@
                 </div>
             </div>
             <div class="button-group">
-                <button class="primary-btn" id="modeNextBtn" onclick="continueFromMode()" disabled>Devam →</button>
+                <button class="primary-btn" id="modeNextBtn" style="display:none" onclick="continueFromMode()" disabled>Devam →</button>
             </div>
         </div>
 
@@ -706,6 +700,7 @@
                 </div>
                 <div class="photo-prompt" id="photoPrompt">Bu karakterin ismi nedir?</div>
                 <button type="button" class="admin-answer-hint" onclick="adminPhotoHint()" hidden style="padding:9px;border:0;border-radius:9px;background:#765ce5;color:white">👑 Cevabı göster</button>
+                <div id="adminPhotoAnswer" class="admin-answer-message" role="status" hidden></div>
                 <div class="photo-hint" id="photoHint"></div>
                 <input class="photo-answer-input" id="photoAnswerInput" type="text" placeholder="Cevabını yaz..."
                     autocomplete="off" autocapitalize="words">
@@ -1168,6 +1163,7 @@
             </div>
             <div class="question-text" id="questionText"></div>
             <button type="button" class="admin-answer-hint" onclick="adminQuizHint()" hidden style="padding:9px;border:0;border-radius:9px;background:#765ce5;color:white">👑 Cevabı göster</button>
+            <div id="adminQuizAnswer" class="admin-answer-message" role="status" hidden></div>
             <div class="options-container" id="optionsContainer"></div>
             <div class="inline-feedback" id="inlineFeedback" style="display:none;"></div>
             <div class="nav-buttons"><button class="nav-btn" id="prevBtn" onclick="previousQuestion()" disabled>←
@@ -1685,6 +1681,7 @@
                 <div class="yl-timer-fill" id="ylTimerBar"></div>
             </div>
 
+            <button type="button" class="primary-btn" id="ylStartButton" onclick="ylBeginPlay()" hidden style="padding:10px 18px;max-width:300px;">▶ Oyunu Başlat</button>
             <div class="yl-canvas-wrap" id="ylCanvasWrap">
                 <canvas id="ylCanvas" width="510" height="510"></canvas>
                 <div class="yl-countdown" id="ylCountdown" style="display:none;">3</div>
@@ -2238,11 +2235,11 @@
         </div>
     </div>
 
-    <script src="https://cdn.socket.io/4.7.0/socket.io.min.js"></script>
-    <script src="js/script.js"></script>
-    <script src="js/renk.js"></script>
-    <script src="js/tepki.js"></script>
-    <script src="js/melodi.js"></script>
+    
+    
+    
+    
+    
 
     <!-- mayın tarlası -->
     <div class="screen" id="mayinGameScreen" style="display:none;">
@@ -2346,7 +2343,7 @@
         </div>
     </div>
 
-    <script src="js/mayin.js"></script>
+    
 
     <!-- tetris -->
     <div class="screen" id="tetrisGameScreen" style="display:none;">
@@ -2437,7 +2434,7 @@
 
     <div class="tt-toast" id="ttToast"></div>
 
-    <script src="js/tetris.js"></script>
+    
 
     <!-- mağaza -->
     <div class="shop-modal" id="shopModal">
@@ -2451,7 +2448,17 @@
             <div class="shop-items" id="shopItems"></div>
         </div>
     </div>
-</body>
+<script src="https://cdn.socket.io/4.7.0/socket.io.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/renk.js"></script>
+<script src="js/tepki.js"></script>
+<script src="js/melodi.js"></script>
+<script src="js/mayin.js"></script>
+<script src="js/tetris.js"></script>
+<script src="js/pwa.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/revive.js"></script>
+<script src="js/ui.js"></script>
 <script>
     /* ===== Moderatör & Can — EKRANDA TAMAMEN KAPALI (kod olduğu gibi kalır) ===== */
     (function () {
@@ -2468,7 +2475,7 @@
 </script>
 </body>
 
-<script src="js/pwa.js"></script>
-<script src="js/admin.js"></script>
-<script src="js/revive.js"></script>
+
+
+
 </html>
