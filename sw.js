@@ -1,4 +1,4 @@
-const CACHE = 'matex-shell-v7';
+const CACHE = 'matex-shell-v9';
 const SHELL = ['./', './index.html', './css/style.css', './js/script.js', './js/renk.js', './js/tepki.js', './js/melodi.js', './js/mayin.js', './js/tetris.js', './js/pwa.js', './js/admin.js', './js/revive.js', './js/ui.js', './site.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('matex-shell-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())));
