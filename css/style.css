@@ -11076,3 +11076,11 @@ body.matex-playing .sound-toggle-btn { display: none !important; }
     #difficultyScreen .button-group { flex-wrap: wrap; gap: 10px; }
     #difficultyScreen .button-group > button { flex: 1 1 130px; padding: 14px 12px; font-size: 16px; }
 }
+
+/* Admin hint appears within the game instead of opening a browser alert. */
+.admin-answer-message:not([hidden]) {
+    display: block; margin: 10px 0 14px; padding: 11px 15px;
+    border-radius: 12px; border: 1px solid #957ffc;
+    color: #f5f0ff; background: rgba(107, 78, 210, .24);
+    font-weight: 700; overflow-wrap: anywhere;
+}
