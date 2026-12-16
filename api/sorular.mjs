@@ -43,7 +43,15 @@ const ZORLUKLAR = {
 };
 
 const EN_FAZLA_SORU = 30;
-const VARSAYILAN_MODEL = 'gemini-2.5-flash';
+const VARSAYILAN_MODEL = 'gemini-3.5-flash-lite';
+// İki alternatif de Gemini generateContent ile metin üreten modellerdir.
+const YEDEK_MODELLER = ['gemini-3.1-flash-lite', 'gemini-2.5-flash-lite'];
+function modelListesi(ortam) {
+    // GEMINI_MODEL isteğe bağlıdır. Eskimiş bir model seçilse bile yenileri denenir.
+    const ozel = String(ortam.GEMINI_MODEL || '').trim().replace(/^models\//, '');
+    const adlar = [ozel, VARSAYILAN_MODEL, ...YEDEK_MODELLER];
+    return [...new Set(adlar.filter(m => /^[a-zA-Z0-9][a-zA-Z0-9.-]{0,100}$/.test(m)))];
+}
 const YASAK_SIKLAR = /^(hepsi|hiçbiri|hepsi doğru|hiçbiri doğru değil|yukarıdakilerin hepsi|all of the above|none of the above)$/i;
 
 const SEMA = {
@@ -115,9 +123,9 @@ function istemiHazirla(kategori, zorluk, adet, dil, haric) {
 
 const geminiAdresi = model => `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
-async function geminiyeSor(anahtar, model, istem) {
+async function geminiyeSor(anahtar, model, istem, sonSure) {
     const adres = geminiAdresi(model);
-    // önce yeni, sonra eski json biçimi; ikisi de reddedilirse düz istek
+    // Model şemayı desteklemezse JSON ve son olarak düz metin biçimi denenir.
     const bicimler = [
         { responseMimeType: 'application/json', responseJsonSchema: SEMA },
         { responseMimeType: 'application/json' },
@@ -125,14 +133,16 @@ async function geminiyeSor(anahtar, model, istem) {
     ];
     let sonHata = null;
     for (const bicim of bicimler) {
+        const kalan = sonSure - Date.now();
+        if (kalan <= 0) throw hata(504, 'Süre doldu');
         const yanit = await fetch(adres, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'x-goog-api-key': anahtar },
             body: JSON.stringify({
                 contents: [{ role: 'user', parts: [{ text: istem }] }],
-                generationConfig: { temperature: 0.8, maxOutputTokens: 16384, ...bicim }
+                generationConfig: { maxOutputTokens: 16384, ...bicim }
             }),
-            signal: AbortSignal.timeout(50000)
+            signal: AbortSignal.timeout(Math.min(kalan, 30000))
         });
         const veri = await yanit.json().catch(() => ({}));
         if (yanit.ok) return (veri.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
@@ -214,54 +224,67 @@ async function soruUret(istek, ortam) {
     const adet = Math.min(EN_FAZLA_SORU, Math.max(1, parseInt(govde.adet, 10) || 10));
     const haric = (Array.isArray(govde.haric) ? govde.haric : []).slice(-40).map(s => temizle(s, 150)).filter(Boolean);
 
-    const anahtar = ortam.GEMINI_API_KEY;
-    if (!anahtar) return cevap({ hata: 'GEMINI_API_KEY tanımlı değil. Anahtarı Vercel\'de Settings > Environment Variables bölümüne ekleyip yeniden deploy et.' }, 500);
-    const model = ortam.GEMINI_MODEL || VARSAYILAN_MODEL;
+    const anahtar = String(ortam.GEMINI_API_KEY || '').trim();
+    if (!anahtar) return cevap({ hata: "GEMINI_API_KEY tanımlı değil. Vercel Environment Variables bölümüne ekleyip yeniden deploy et." }, 500);
 
-    try {
-        // birkaç soru elenebilir diye biraz fazla isteniyor
-        const modeller = [...new Set([model, 'gemini-2.5-flash-lite', 'gemini-2.0-flash'])];
-        let metin, sonHata;
-        for (const aday of modeller) {
-            try { metin = await geminiyeSor(anahtar, aday, istemiHazirla(kategori, zorluk, adet + 3, dil, haric)); break; }
-            catch (err) { sonHata = err; if (![404, 429, 503].includes(err.durum)) throw err; }
+    const modeller = modelListesi(ortam);
+    const denenen = [];
+    const hatakodlar = [];
+    const sonSure = Date.now() + 52000;
+    let sonHata = null;
+    const istem = istemiHazirla(kategori, zorluk, adet + 3, dil, haric);
+    for (const model of modeller) {
+        if (Date.now() >= sonSure) break;
+        denenen.push(model);
+        try {
+            const metin = await geminiyeSor(anahtar, model, istem, sonSure);
+            const veri = jsonCikar(metin);
+            const sorular = sorulariAyikla(Array.isArray(veri) ? veri : veri?.sorular, adet, haric);
+            if (sorular.length) return cevap({ sorular, model });
+            sonHata = hata(502, 'Model geçerli soru üretmedi');
+        } catch (e) {
+            sonHata = e;
+            if (e.durum) hatakodlar.push(e.durum);
+            // Key ve faturalandırma hatasıysa alternatif model gereksiz istek üretmesin.
+            if (e.durum === 400 && /api.?key|credential|expired|invalid/i.test(e.message)) break;
+            if (![404, 429, 503, 500, 502, 504].includes(e.durum) && e.name !== 'TimeoutError') break;
         }
-        if (metin === undefined) throw sonHata;
-        const veri = jsonCikar(metin);
-        const sorular = sorulariAyikla(Array.isArray(veri) ? veri : veri?.sorular, adet, haric);
-        if (!sorular.length) return cevap({ hata: 'Yapay zekâdan geçerli soru gelmedi' }, 502);
-        return cevap({ sorular });
-    } catch (e) {
-        if (e.name === 'TimeoutError') return cevap({ hata: 'Yapay zekâ zamanında cevap vermedi' }, 504);
-        const ayrinti = e.message ? ` (Gemini: ${e.message.slice(0, 200)})` : '';
-        if (e.durum === 429) return cevap({ hata: 'Yapay zekâ kotası doldu' + ayrinti }, 429);
-        if (e.durum === 400 && /api key/i.test(e.message)) return cevap({ hata: 'GEMINI_API_KEY geçersiz' + ayrinti }, 500);
-        if (e.durum === 403) return cevap({ hata: 'GEMINI_API_KEY bu model için yetkili değil' + ayrinti }, 500);
-        if (e.durum === 404) return cevap({ hata: `Model bulunamadı: ${model}` }, 500);
-        return cevap({ hata: 'Yapay zekâya ulaşılamadı' + ayrinti }, 502);
     }
+    const kod = sonHata?.durum;
+    if (kod === 429 || (kod === 404 && hatakodlar.includes(429))) return cevap({ hata: 'Gemini kotası doldu. Google AI Studio kota ve faturalandırma durumunu kontrol et.', denenen }, 429);
+    if (kod === 403) return cevap({ hata: 'Gemini erişimi reddetti. API anahtarı, proje, bölge ve Gemini API izinlerini kontrol et.', denenen }, 403);
+    if (kod === 400 && /api.?key|credential|expired|invalid/i.test(sonHata.message)) return cevap({ hata: 'GEMINI_API_KEY geçersiz veya süresi dolmuş. Vercel ortam değişkenini kontrol et.', denenen }, 500);
+    if (kod === 404) return cevap({ hata: 'Erişilebilir Gemini modeli bulunamadı. Google AI Studio model erişimini ve Vercel GEMINI_MODEL ayarını kontrol et.', denenen }, 502);
+    if (kod === 504 || sonHata?.name === 'TimeoutError' || Date.now() >= sonSure) return cevap({ hata: 'Gemini zamanında yanıt vermedi. Daha az soru seçip tekrar dene.', denenen }, 504);
+    return cevap({ hata: 'Gemini soru üretemedi. Model erişimini, kotayı ve Vercel fonksiyon kayıtlarını kontrol et.', denenen }, 502);
 }
 
 // tarayıcıda /api/sorular açılınca kurulumun durumunu gösterir
 async function durumKontrol(ortam) {
-    const anahtar = ortam.GEMINI_API_KEY;
-    const model = ortam.GEMINI_MODEL || VARSAYILAN_MODEL;
-    if (!anahtar) {
-        return cevap({ durum: 'GEMINI_API_KEY tanımlı değil', cozum: 'Vercel\'de Settings > Environment Variables bölümüne ekle, sonra Deployments sekmesinden Redeploy yap.' }, 500);
+    const anahtar = String(ortam.GEMINI_API_KEY || '').trim();
+    const modeller = modelListesi(ortam);
+    if (!anahtar) return cevap({ durum: 'GEMINI_API_KEY tanımlı değil', cozum: 'Vercel ortam değişkenini ekleyip yeniden deploy et.' }, 500);
+    const denenen = [];
+    let sonKod = 0;
+    const sonSure = Date.now() + 18000;
+    for (const model of modeller) {
+        const kalan = sonSure - Date.now();
+        if (kalan <= 0) break;
+        denenen.push(model);
+        try {
+            const yanit = await fetch(geminiAdresi(model), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': anahtar },
+                body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Bir kelimeyle merhaba de.' }] }], generationConfig: { maxOutputTokens: 64 } }),
+                signal: AbortSignal.timeout(kalan)
+            });
+            if (yanit.ok) return cevap({ durum: 'Gemini bağlantısı başarılı', model, denenen });
+            sonKod = yanit.status;
+            if (![404, 429, 500, 503].includes(sonKod)) break;
+        } catch (e) { sonKod = 504; break; }
     }
-    try {
-        const yanit = await fetch(geminiAdresi(model), {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': anahtar },
-            body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Sadece "tamam" yaz.' }] }], generationConfig: { maxOutputTokens: 10 } }),
-            signal: AbortSignal.timeout(20000)
-        });
-        if (yanit.ok) return cevap({ durum: 'Her şey hazır, Gemini cevap veriyor', model });
-        const veri = await yanit.json().catch(() => ({}));
-        return cevap({ durum: 'Gemini hata verdi', kod: yanit.status, mesaj: veri.error?.message || '', model }, 502);
-    } catch (e) {
-        return cevap({ durum: 'Gemini\'ye ulaşılamadı', mesaj: e.message, model }, 502);
-    }
+    return cevap({ durum: 'Gemini bağlantısı başarısız', kod: sonKod || 504, denenen,
+        cozum: 'Vercel ortam değişkenleri, model erişimi ve Gemini kotasını kontrol edin. API anahtarınızı kimseyle paylaşmayın.' }, 502);
 }
 
 export function GET() {
