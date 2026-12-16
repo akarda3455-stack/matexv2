@@ -2405,6 +2405,8 @@ window.startPhotoTest = function () {
 function showPhotoQuestion() {
     if (!photoTestAktif) return;
     const s = photoSorular[photoIndex];
+    const adminAnswer = document.getElementById('adminPhotoAnswer');
+    if (adminAnswer) { adminAnswer.textContent = ''; adminAnswer.hidden = true; }
     document.getElementById('photoQuestionCounter').textContent = `${photoIndex + 1}/${photoSorular.length}`;
     document.getElementById('photoPrompt').textContent = s.prompt || 'Bu görselde ne/kim var?';
     const isEmojiQuiz = !!(secilenPhotoKategori && secilenPhotoKategori.emojiQuiz);
@@ -3002,6 +3004,8 @@ function soruyuGoster() {
     if (!s) { testiBitir(); return; }
 
     questionStartTime = Date.now();
+    const adminAnswer = document.getElementById('adminQuizAnswer');
+    if (adminAnswer) { adminAnswer.textContent = ''; adminAnswer.hidden = true; }
 
     document.getElementById('questionText').textContent = (mevcutIndex + 1) + '. ' + s.soru;
     document.getElementById('questionCounter').textContent = (mevcutIndex + 1) + '/' + mevcutSorular.length;
@@ -10495,10 +10499,13 @@ document.addEventListener('keydown', e => {
 window.adminQuizHint = function () {
     if (!window.matexAdmin || !testAktif || !mevcutSorular[mevcutIndex]) return;
     const s = mevcutSorular[mevcutIndex];
-    alert('👑 Doğru cevap: ' + s.dogru + ') ' + s[s.dogru]);
+    const message = document.getElementById('adminQuizAnswer');
+    if (message && s[s.dogru]) { message.textContent = '💡 Cevap: ' + s[s.dogru]; message.hidden = false; }
 };
 window.adminPhotoHint = function () {
     if (!window.matexAdmin || !photoTestAktif || !photoSorular[photoIndex]) return;
     const s = photoSorular[photoIndex];
-    alert('👑 Doğru cevap: ' + (s.label || s.answers[0]));
+    const message = document.getElementById('adminPhotoAnswer');
+    const answer = s.label || (Array.isArray(s.answers) && s.answers[0]);
+    if (message && answer) { message.textContent = '💡 Cevap: ' + answer; message.hidden = false; }
 };
