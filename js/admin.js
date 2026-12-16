@@ -9,6 +9,7 @@
         el('adminLoggedIn').hidden = !on;
         el('adminButton').textContent = on ? '👑 Admin aktif' : '🔐 Admin';
         document.querySelectorAll('.admin-answer-hint').forEach(button => { button.hidden = !on; });
+        if (!on) document.querySelectorAll('.admin-answer-message').forEach(message => { message.hidden = true; message.textContent = ''; });
         status.textContent = '';
         key.value = '';
         try {
