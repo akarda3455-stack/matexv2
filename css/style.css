@@ -11066,3 +11066,13 @@ body.matex-playing .sound-toggle-btn { display: none !important; }
   #yilanGameScreen .yl-info-row .zg-icon-btn { width: 34px; height: 34px; }
   #yilanGameScreen #ylStartButton { font-size: 16px; padding: 7px 16px !important; }
 }
+/* Keep all four difficulty options reachable on small phone screens. */
+@media (max-width: 760px) {
+    .difficulty-centered { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 20px 0; }
+    .difficulty-centered .difficulty-card { min-width: 0; width: 100%; padding: 18px 8px; border-radius: 22px; }
+    .difficulty-centered .difficulty-icon { font-size: 34px; margin-bottom: 8px; }
+    .difficulty-centered .difficulty-title { font-size: 20px; }
+    .difficulty-centered .difficulty-time { font-size: 14px; }
+    #difficultyScreen .button-group { flex-wrap: wrap; gap: 10px; }
+    #difficultyScreen .button-group > button { flex: 1 1 130px; padding: 14px 12px; font-size: 16px; }
+}
